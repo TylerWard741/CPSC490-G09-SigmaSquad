@@ -324,18 +324,27 @@ G8 fails if such an issue exists that this section does not link.
 
 ## 5. Project Outcomes
 
-> Describe the outcomes or deliverables, e.g., final project report, user
-> manuals, source code, data or database files, etc.
->
-> Note: the deliverables always include the team GitHub repository, which
-> must already contain prototype v0 (a thin end-to-end proof-of-concept,
-> however small, running when this proposal is submitted). Briefly describe
-> what your v0 demonstrates and how to run it.
+Final project materials include this proposal, specification documents for each epic and some stories, our design documents outlining the architecture, user flow, and any graphics, and tests, all found in the GitHub repository. A final project report is also included that evaluates the progress of the group in fulfilling the goals and objectives in this proposal.
 
-〈**One or two paragraphs** explaining the project outcome overall — what will
-exist when the project is finished, and what it will let someone do. Keep it
-prose, not a checklist; name the deliverables inside the paragraphs, and say
-briefly what prototype v0 demonstrates today and how to run it.〉
+The application itself will also be built in this repository. It follows the plan outlined in the spec and design documents. Briefly, we expect a functional web application available on desktop and mobile browsers. The application will allow users to add vehicles and their service records, and modify or delete those entries afterwards. Users may attach service records either by importing from a CSV or manually inputting them. The application uses mileage and service window information sourced from respective vehicles' owner's manuals to give labeled service recommendations. Due soon and overdue service recommendations furthermore appear as alerts in the user's dashboard.
+
+Our prototype v0 includes source code, database schema, and aforementioned service window information, all included under `prototype`. It covers the dashboard, vehicle selection, manual record entry, importing through CSV, and service recommendation labels. Labels are one of "When Convenient", "Due Soon", "Due Now", or "Overdue". These features are accessible through a frontend user interface and/or a backend API for each operation. Installation steps are:
+
+1. Install Python (3.12), Node.js (20+)
+2. Run in a shell with the working directory at the root of the repository.
+
+
+```
+cd prototype/web
+npm ci
+npm run build
+cd ..
+pip install -r requirements.txt
+python db/init_db.py
+python app.py
+```
+
+After completing the steps, open http://127.0.0.1:5000 in a browser.
 
 ## 6. Project Timeline
 
@@ -368,6 +377,8 @@ ChatGPT was used to review grammar and clarity in Section 1.2, and to verify tha
 ChatGPT was used to assist with planning and documenting the dashboard and service-entry screen flow. It provided suggestions for organizing the diagram, however, the screen flow diagram was created by a team member in draw.io.  AI also assisted in converting written prose into GitHub Markdown formatting.
 
 ChatGPT helped to search for official sources used in writing Section 4 of this proposal, as well as correct grammar and fix unclear wording. The technology stack was selected by the team independently, while ChatGPT was used to help organize the information. The proposal content was written, reviewed, and revised by a team member to align with the team's decisions and project requirements.
+
+Claude was used to check grammar and correctness for Sections 5 and 6.
 
 ## 8. References
 
