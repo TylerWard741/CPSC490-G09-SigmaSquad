@@ -5,14 +5,8 @@
 
 **Group 09 — Sigma Squad** · Sponsor: independent
 
-**Authors**:
-| Name | Username |
-| -- | -- |
-|Ward, Tyler|@TylerWard741|
-|Partain-Martinez, Mathieu|@Mathieu2303|
-|Mojica Arevalo, Hector Samuel|@TamtungOS|
-|Chien, Ethan|@ready2pullallnighters|
-|Velasco, Emily|@emilyvlsco|
+**Authors**: Ward, Tyler (TylerWard741), Partain-Martinez, Mathieu (Mathieu2303), Mojica Arevalo, Hector Samuel (TamtungOS), Chien, Ethan (ready2pullallnighters), Velasco, Emily (emilyvlsco)
+Repository: https://github.com/TylerWard741/CPSC490-G09-SigmaSquad
 Date: 2026-10-09
 
 ---
@@ -108,9 +102,9 @@ Provide accurate, mileage-based maintenance recommendations and clearly communic
 
 **2.2.** Support next-service recommendations for at least three common service types: oil changes, tire rotations, and brake inspections. ([[story:#35]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/35))
 
-**2.3.** Assign and display an urgency label of either "Urgent" or "When convenient" for each applicable maintenance recommendation, using documented mileage-based rules. ([[story:#36]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/36))
+**2.3.** Assign and display a status label of either "When Convenient," "Due Soon," "Due Now," or "Overdue" for each applicable maintenance recommendation, using documented mileage-based rules. ([[story:#36]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/36))
 
-**2.4.** Display dashboard alerts for services that are overdue or within 500 miles of their recommended due mileage, applying the appropriate urgency label. ([[story:#37]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/37))
+**2.4.** Display dashboard alerts for services labeled Due Soon, Due Now, or Overdue, showing each service's status label, mileage window, and miles remaining or past due. ([[story:#37]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/37))
 
 **2.5.** Validate vehicle selection, service-history processing, due-mileage calculations, and urgency labels against at least five simulated vehicle-data scenarios, with every scenario producing the expected result. ([[story:#38]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/38))
 
@@ -474,7 +468,10 @@ G8 fails if such an issue exists that this section does not link.
 | [[task:#117]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/117) | Task | Build the dashboard alerts list for Due Soon, Due Now, and Overdue services | #37 | @emilyvlsco | Sprint 4 |
 | [[task:#118]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/118) | Task | Show mileage window and miles remaining/past due for each dashboard alert | #37 | @emilyvlsco | Sprint 4 |
 | [[task:#119]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/119) | Task | Write a five-scenario end-to-end test suite for the recommendation engine | #38 | @TylerWard741 | Sprint 4 |
+| [[task:#115]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/115) | Task | Sync Objective 2.4 wording to the four-label system and fill #34/#37/#38 acceptance criteria | -- | @TylerWard741 | Sprint 4 |
 | [[task:#120]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/120) | Task | Break down #37 and #38 into child tasks and link them in proposal section 4 | -- | @TylerWard741 | Sprint 4 |
+| [[task:#126]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/126) | Task | Convert proposal.md typed-link citations to double-bracket format | -- | @TylerWard741 | Sprint 4 |
+| [[task:#129]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/129) | Task | File #122 (§3/§4 prose task for Hector) and move #18 to Sprint 4 | -- | @TylerWard741 | Sprint 4 |
 
 ## 5. Project Outcomes
 
