@@ -469,6 +469,8 @@ G8 fails if such an issue exists that this section does not link.
 | [[task:#118]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/118) | Task | Show mileage window and miles remaining/past due for each dashboard alert | #37 | @emilyvlsco | Sprint 4 |
 | [[task:#119]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/119) | Task | Write a five-scenario end-to-end test suite for the recommendation engine | #38 | @TylerWard741 | Sprint 4 |
 | [[task:#120]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/120) | Task | Break down #37 and #38 into child tasks and link them in proposal section 4 | -- | @TylerWard741 | Sprint 4 |
+| [[task:#126]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/126) | Task | Convert proposal.md typed-link citations to double-bracket format | -- | @TylerWard741 | Sprint 4 |
+| [[task:#129]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/129) | Task | File #122 (§3/§4 prose task for Hector) and move #18 to Sprint 4 | -- | @TylerWard741 | Sprint 4 |
 
 ## 5. Project Outcomes
 
