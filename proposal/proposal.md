@@ -5,14 +5,8 @@
 
 **Group 09 — Sigma Squad** · Sponsor: independent
 
-**Authors**:
-| Name | Username |
-| -- | -- |
-|Ward, Tyler|@TylerWard741|
-|Partain-Martinez, Mathieu|@Mathieu2303|
-|Mojica Arevalo, Hector Samuel|@TamtungOS|
-|Chien, Ethan|@ready2pullallnighters|
-|Velasco, Emily|@emilyvlsco|
+**Authors**: Ward, Tyler (TylerWard741), Partain-Martinez, Mathieu (Mathieu2303), Mojica Arevalo, Hector Samuel (TamtungOS), Chien, Ethan (ready2pullallnighters), Velasco, Emily (emilyvlsco)
+Repository: https://github.com/TylerWard741/CPSC490-G09-SigmaSquad
 Date: 2026-10-09
 
 ---
