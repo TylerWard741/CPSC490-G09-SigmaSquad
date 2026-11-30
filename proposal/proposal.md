@@ -349,19 +349,20 @@ After completing the steps, open http://127.0.0.1:5000 in a browser.
 ## 6. Project Timeline
 
 Work for 491 reuses work done in the prototype. Assuming prototype work is complete, remaining work is unmet requirements, tests, and hardening. Build order is presumed to be the objectives as they are, in order, mirroring build order in the prototype.
-
+Most objectives by the end of Fall's Sprint 4 will be built to a functional degree, so hours are assumed to be a standard 10 which may contract or lengthen depending on how much is left to polish.
+ 
 | Task (objective) | Milestone | Owner | Est. hours | Spring phase |
 |---|---|---|---|---|
-| 1.1 Vehicle selection | Signed in users can save a vehicle with make, model, and year to their account. | @Mathieu2303 | 5 | Sprint 1 |
-| 1.2 API | Client submits a service record and returns 201 with it saved | @TamtungOS | 5 | Sprint 1 |
-| 1.3 Service History Interface | Signed in users can enter and import service history to their account | @emilyvlsco | 5 | Sprint 2 |
-| 1.4 Dashboard | Vehicles can edit vehicles, nickname, mileage, and service records on a responsive dashboard on mobile and desktop | @ready2pullallnighters | 5 | Sprint 2 |
-| 1.5 Tests | Automated tests in typescript cover vehicle selection, service history, API endpoints | @TamtungOS | 5 | Sprint 3 |
-| 2.1 Recommendation Engine | Recommendation engine gives next service and due mileage for any vehicle with published intervals | @TylerWard741 | 5 | Sprint 3 |
-| 2.2 Three Service Types | At least 10 well sourced vehicle models and service intervals in the vehicle database | @ready2pullallnighters | 5 | Sprint 3 |
-| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 5 | Sprint 4 |
-| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 5 | Sprint 4 |
-| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 5 | Sprint 4 |
+| 1.1 Vehicle selection | Signed in users can save a vehicle with make, model, year, and trim to their account. | @Mathieu2303 | 10 | Spring, Sprint 1 |
+| 1.2 API | Client submits a service record and receives 201 with it saved | @TamtungOS | 10 | Spring, Sprint 1 |
+| 1.3 Service History Interface | Signed in users can enter and import service history to their account | @emilyvlsco | 10 | Spring, Sprint 2 |
+| 1.4 Dashboard | Vehicles can edit vehicles, nickname, mileage, and service records on a responsive dashboard on mobile and desktop | @ready2pullallnighters | 10 | Spring, Sprint 2 |
+| 1.5 Tests | Automated tests in TypeScript cover vehicle selection, service history, API endpoints | @TamtungOS | 10 | Spring, Sprint 3 |
+| 2.1 Recommendation Engine | Recommendation engine gives next service and due mileage for any vehicle with published intervals | @TylerWard741 | 10 | Spring, Sprint 3 |
+| 2.2 Three Service Types | At least 10 well sourced vehicle models and service intervals in the vehicle database | @ready2pullallnighters | 10 | Spring, Sprint 3 |
+| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 10 | Spring, Sprint 4 |
+| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 10 | Spring, Sprint 4 |
+| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 10 | Spring, Sprint 4 |
 
 ## 7. AI Usage
 
