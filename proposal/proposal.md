@@ -348,14 +348,6 @@ After completing the steps, open http://127.0.0.1:5000 in a browser.
 
 ## 6. Project Timeline
 
-> Identifies tasks (project objectives) to be performed, milestones to be
-> met, and the estimated number of hours for each task.
-
-〈**This is the plan for CPSC 491 next semester — the implementation timeline,
-not this semester's proposal work.** Identify the tasks (your objectives from
-§2), the milestones, and the estimated hours for each, in the order they will
-be built. State the assumptions it rests on (sponsor availability, data
-access, hardware).〉
 Work for 491 reuses work done in the prototype. Assuming prototype work is complete, remaining work is unmet requirements, tests, and hardening. Build order is presumed to be the objectives as they are, in order, mirroring build order in the prototype.
 
 | Task (objective) | Milestone | Owner | Est. hours | Spring phase |
@@ -365,15 +357,11 @@ Work for 491 reuses work done in the prototype. Assuming prototype work is compl
 | 1.3 Service History Interface | Signed in users can enter and import service history to their account | @emilyvlsco | 5 | Sprint 2 |
 | 1.4 Dashboard | Vehicles can edit vehicles, nickname, mileage, and service records on a responsive dashboard on mobile and desktop | @ready2pullallnighters | 5 | Sprint 2 |
 | 1.5 Tests | Automated tests in typescript cover vehicle selection, service history, API endpoints | @TamtungOS | 5 | Sprint 3 |
-| 2.1 Recommendation Engine | 〈…〉 | @TylerWard741 | 〈…〉 | Sprint 3 |
-| 2.2 Three Service Types | 〈…〉 | @ready2pullallnighters | 〈…〉 | Sprint 3 |
-| 2.3 Status Labels | | @Mathieu2303 | 〈…〉 | Sprint 4 |
-| 2.4 Dashboard Alerts | 〈…〉 | @emilyvlsco | 〈…〉 | Sprint 4 |
-| 2.5 Validate Simulated Scenarios | 〈…〉 | @TylerWard741 | 〈…〉 | Sprint 4 |
-
-〈Do **not** put this fall's four proposal sprints here — those live on the
-project board and in `docs/sprint-reviews/`. This section answers "how does
-the system actually get built next semester?"〉
+| 2.1 Recommendation Engine | Recommendation engine gives next service and due mileage for any vehicle with published intervals | @TylerWard741 | 5 | Sprint 3 |
+| 2.2 Three Service Types | At least 10 well sourced vehicle models and service intervals in the vehicle database | @ready2pullallnighters | 5 | Sprint 3 |
+| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 5 | Sprint 4 |
+| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 5 | Sprint 4 |
+| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 5 | Sprint 4 |
 
 ## 7. AI Usage
 
