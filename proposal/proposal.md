@@ -356,11 +356,20 @@ not this semester's proposal work.** Identify the tasks (your objectives from
 §2), the milestones, and the estimated hours for each, in the order they will
 be built. State the assumptions it rests on (sponsor availability, data
 access, hardware).〉
+Work for 491 reuses work done in the prototype.
 
 | Task (objective) | Milestone | Owner | Est. hours | Spring phase |
 |---|---|---|---|---|
-| 〈…〉 | 〈…〉 | 〈…〉 | 〈…〉 | 〈…〉 |
-| 〈…〉 | 〈…〉 | 〈…〉 | 〈…〉 | 〈…〉 |
+| 1.1 Vehicle selection | Signed in users can save a vehicle with make, model, and year to their account. | @Mathieu2303 | 5 | Sprint 1 |
+| 1.2 API | Client submits a service record and returns 201 with it saved | @TamtungOS | 5 | Sprint 1 |
+| 1.3 Service History Interface | Signed in users can enter and import service history to their account | @emilyvlsco | 5 | Sprint 2 |
+| 1.4 Dashboard | Vehicles can edit vehicles, nickname, mileage, and service records on a responsive dashboard on mobile and desktop | @ready2pullallnighters | 5 | Sprint 2 |
+| 1.5 Tests | Automated tests in typescript cover vehicle selection, service history, API endpoints | @TamtungOS | 5 | Sprint 3 |
+| 2.1 Recommendation Engine | 〈…〉 | @TylerWard741 | 〈…〉 | Sprint 3 |
+| 2.2 Three Service Types | 〈…〉 | @ready2pullallnighters | 〈…〉 | Sprint 3 |
+| 2.3 Status Labels | | @Mathieu2303 | 〈…〉 | Sprint 4 |
+| 2.4 Dashboard Alerts | 〈…〉 | @emilyvlsco | 〈…〉 | Sprint 4 |
+| 2.5 Validate Simulated Scenarios | 〈…〉 | @TylerWard741 | 〈…〉 | Sprint 4 |
 
 〈Do **not** put this fall's four proposal sprints here — those live on the
 project board and in `docs/sprint-reviews/`. This section answers "how does
