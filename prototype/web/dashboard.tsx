@@ -325,6 +325,37 @@ export function DashboardPage() {
 	const failureList = Object.values(failures);
 	const errorText = [...new Set(failureList.map((failure) => failure.message))].join(" ");
 	const records = history.kind === "loaded" ? history.records : [];
+	const latestRecords = new Map<number, ServiceRecord>();
+
+	for (const record of records) {
+		const previous = latestRecords.get(record.service_type_id);
+
+		if (!previous || record.mileage > previous.mileage) {
+			latestRecords.set(record.service_type_id, record);
+		}
+	}
+
+	const alertPriority: Record<string, number> = {
+		"Overdue": 0,
+		"Due Now": 1,
+		"Due Soon": 2,
+	};
+
+	const alertColors: Record<string, string> = {
+		"Overdue": "bg-red-100 text-red-800",
+		"Due Now": "bg-orange-100 text-orange-800",
+		"Due Soon": "bg-yellow-100 text-yellow-800",
+	};
+
+	const alerts = Array.from(latestRecords.values())
+		.filter(record =>
+			record.label === "Overdue" ||
+			record.label === "Due Now" ||
+			record.label === "Due Soon"
+		)
+		.sort((a, b) =>
+			alertPriority[a.label!] - alertPriority[b.label!]
+		);
 	// FR-13: name what's missing instead of showing incomplete labels. A
 	// vehicle not being chosen yet is covered by historyMessage below.
 	const missing: string[] = [];
@@ -414,6 +445,58 @@ export function DashboardPage() {
 							Save mileage
 						</button>
 					</div>
+					{selected && history.kind === "loaded" &&
+    					mileage !== null && records.length > 0 && (
+						<section id="dash-alerts" className="mt-6">
+							<h2 className="text-lg font-semibold">
+								Maintenance Alerts
+							</h2>
+
+							{alerts.length === 0 ? (
+								<p className="mt-2">
+									No maintenance alerts at this time.
+								</p>
+							) : (
+								<ul className="mt-3 space-y-3">
+									{alerts.map(record => (
+										<li
+											key={record.id}
+											className="rounded border p-3"
+											data-alert-id={record.id}
+										>
+											<div className="flex flex-wrap items-center justify-between gap-2">
+												<span className="font-semibold">
+													{record.service_type}
+												</span>
+
+												<span className={`rounded px-2 py-1 text-sm font-semibold ${alertColors[record.label!]}`}>
+													{record.label}
+												</span>
+											</div>
+
+											{record.window_start != null &&
+												record.window_end != null &&
+												mileage !== null && (
+												<div className="mt-2 space-y-1 text-sm">
+													<p>
+														Mileage window:{" "}
+														{record.window_start.toLocaleString()} -{" "}
+														{record.window_end.toLocaleString()} miles
+													</p>
+
+													<p className="font-medium">
+														{record.label === "Overdue"
+															? `${(mileage - record.window_end).toLocaleString()} miles past due`
+															: `${(record.window_end - mileage).toLocaleString()} miles remaining`}
+													</p>
+												</div>
+											)}
+										</li>
+									))}
+								</ul>
+							)}
+						</section>
+					)}
 					<p id="dash-history-message" className="mt-3" hidden={historyMessage === ""}>
 						{historyMessage}
 					</p>
