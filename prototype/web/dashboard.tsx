@@ -446,7 +446,7 @@ export function DashboardPage() {
 						</button>
 					</div>
 					{selected && history.kind === "loaded" &&
-						mileage !== null && records.length > 0 && (
+    					mileage !== null && records.length > 0 && (
 						<section id="dash-alerts" className="mt-6">
 							<h2 className="text-lg font-semibold">
 								Maintenance Alerts
@@ -473,6 +473,24 @@ export function DashboardPage() {
 													{record.label}
 												</span>
 											</div>
+
+											{record.window_start != null &&
+												record.window_end != null &&
+												mileage !== null && (
+												<div className="mt-2 space-y-1 text-sm">
+													<p>
+														Mileage window:{" "}
+														{record.window_start.toLocaleString()} -{" "}
+														{record.window_end.toLocaleString()} miles
+													</p>
+
+													<p className="font-medium">
+														{record.label === "Overdue"
+															? `${(mileage - record.window_end).toLocaleString()} miles past due`
+															: `${(record.window_end - mileage).toLocaleString()} miles remaining`}
+													</p>
+												</div>
+											)}
 										</li>
 									))}
 								</ul>
