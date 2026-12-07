@@ -473,6 +473,7 @@ G8 fails if such an issue exists that this section does not link.
 | [[task:#126]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/126) | Task | Convert proposal.md typed-link citations to double-bracket format | -- | @TylerWard741 | Sprint 4 |
 | [[task:#129]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/129) | Task | File #122 (§3/§4 prose task for Hector) and move #18 to Sprint 4 | -- | @TylerWard741 | Sprint 4 |
 | [[task:#122]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/122) | Task | Write proposal section 3/4 prose from the specs, design docs, and implemented slice | -- | @TamtungOS | Sprint 4 |
+| [[task:#137]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/137) | Task | Write the Sprint 4 review (docs/sprint-reviews/sprint-4.md) at the sprint boundary | -- | @TylerWard741 | Sprint 4 |
 
 ## 5. Project Outcomes
 
