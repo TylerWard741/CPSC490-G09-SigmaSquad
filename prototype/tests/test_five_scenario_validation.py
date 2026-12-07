@@ -11,10 +11,29 @@ its service history (POST /users/<id>/vehicles, POST
 .../service-records), then reads the vehicle's own saved trim_id and
 current_mileage back through GET /vehicles/<id> -- rather than assuming
 them -- before calling recommendation_engine.recommend(), the per-service-
-type aggregator that #37's child tasks (#117, #118) will wire into the
-dashboard. recommend() itself cannot be reached through the API yet, since
-#117/#118 have not landed; these tests call it directly, the same way
-test_recommendation_engine.py does.
+type aggregator that #37's child tasks (#117, #118) wire into the dashboard.
+
+**Status (Dec 7, after PR #134 merged #117/#118):** the live
+GET /vehicles/<id>/service-records endpoint now attaches a label/window to
+every record that exists (app.py's with_label), and the dashboard (#134)
+surfaces that. So for a service type with at least one logged record, this
+file now also calls the real endpoint (live_labels()) and asserts it agrees
+with recommend(). But with_label only ever labels a record that exists --
+there is still no route that recommends a service type with zero history,
+the way recommend() does by counting a first window from odometer 0. That
+means:
+
+- Scenario 2 (every service type has a record): fully verified against the
+  live endpoint.
+- Scenarios 3 and 4 (one service type has a record, two don't): the one
+  with a record is verified live; the other two still go through
+  recommend() only, and live_labels() is asserted to omit them entirely --
+  pinning down the gap as a test, not just a comment.
+- Scenarios 1 and 5 (no service type has a record yet): still go through
+  recommend() only. live_labels() is asserted to return nothing at all,
+  documenting that a brand-new vehicle gets no live recommendation today.
+  Closing #119 for real needs a route that can recommend an unserviced
+  service type -- new scope, not done here; tracked on #119 itself.
 
 Existing tests already cover these pieces individually: test_recommendation_
 engine.py (label/window math at the engine level), test_label_recalculation.
@@ -103,6 +122,29 @@ def run_recommend(client, conn, vehicle_id):
     )
 
 
+def live_labels(client, vehicle_id):
+    """Each service type's label/window exactly as the live API reports it
+    today -- built the same way the dashboard (#134) does: GET the vehicle's
+    service records (each already carrying label/window_start/window_end
+    from app.py's with_label) and keep only the highest-mileage record per
+    service type. A type with no logged record is absent here entirely --
+    there is no route yet that recommends an unserviced service type."""
+    records = client.get(f"/vehicles/{vehicle_id}/service-records").get_json()["service_records"]
+    latest: dict[str, dict] = {}
+    for record in records:
+        kind = record["service_type"]
+        if kind not in latest or record["mileage"] > latest[kind]["mileage"]:
+            latest[kind] = record
+    return {
+        kind: {
+            "label": record["label"],
+            "window_start": record["window_start"],
+            "window_end": record["window_end"],
+        }
+        for kind, record in latest.items()
+    }
+
+
 def test_scenario_1_brand_new_camry_le_with_no_service_history_yet(client, conn):
     """Just bought, nothing serviced yet, 4,600 miles on the odometer.
 
@@ -114,6 +156,10 @@ def test_scenario_1_brand_new_camry_le_with_no_service_history_yet(client, conn)
     assert result[OIL] == {"label": WHEN_CONVENIENT, "window_start": 10000, "window_end": 10000}
     assert result[ROTATION] == {"label": DUE_SOON, "window_start": 5000, "window_end": 5000}
     assert result[BRAKES] == {"label": DUE_SOON, "window_start": 5000, "window_end": 5000}
+    # Known gap (#119): no record exists yet for any service type, so the
+    # live dashboard shows nothing here at all, even though two services
+    # are actually Due Soon.
+    assert live_labels(client, vehicle_id) == {}
 
 
 def test_scenario_2_camry_se_fully_serviced_mid_life(client, conn):
@@ -135,6 +181,12 @@ def test_scenario_2_camry_se_fully_serviced_mid_life(client, conn):
     assert result[OIL] == {"label": WHEN_CONVENIENT, "window_start": 20000, "window_end": 20000}
     assert result[ROTATION] == {"label": DUE_NOW, "window_start": 13000, "window_end": 13000}
     assert result[BRAKES] == {"label": DUE_NOW, "window_start": 13000, "window_end": 13000}
+    # Every service type has a record, so this scenario is fully verifiable
+    # against the live dashboard endpoint (#117/#118), not just recommend().
+    live = live_labels(client, vehicle_id)
+    assert live[OIL] == result[OIL]
+    assert live[ROTATION] == result[ROTATION]
+    assert live[BRAKES] == result[BRAKES]
 
 
 def test_scenario_3_corolla_l_overdue_on_everything(client, conn):
@@ -150,6 +202,14 @@ def test_scenario_3_corolla_l_overdue_on_everything(client, conn):
     assert result[OIL] == {"label": OVERDUE, "window_start": 15000, "window_end": 15000}
     assert result[ROTATION] == {"label": OVERDUE, "window_start": 5000, "window_end": 5000}
     assert result[BRAKES] == {"label": OVERDUE, "window_start": 5000, "window_end": 5000}
+    # Oil has a record, so it's verifiable live. Rotation and brakes are
+    # just as overdue, but neither has ever been logged, so neither one
+    # exists for the live dashboard to show yet -- the same known gap as
+    # scenario 1, just for two of three service types instead of three.
+    live = live_labels(client, vehicle_id)
+    assert live[OIL] == result[OIL]
+    assert ROTATION not in live
+    assert BRAKES not in live
 
 
 def test_scenario_4_civic_ex_has_no_manufacturer_interval_data(client, conn):
@@ -165,6 +225,14 @@ def test_scenario_4_civic_ex_has_no_manufacturer_interval_data(client, conn):
     result = run_recommend(client, conn, vehicle_id)
     for service_type in (OIL, ROTATION, BRAKES):
         assert result[service_type] == NO_LABEL
+    # Oil has a record, so with_label runs on it live and (correctly) also
+    # finds no interval data -- same NO_LABEL result, verifiable live.
+    # Rotation and brakes were never logged, so they're absent from the
+    # live response regardless of the missing interval data.
+    live = live_labels(client, vehicle_id)
+    assert live[OIL] == NO_LABEL
+    assert ROTATION not in live
+    assert BRAKES not in live
 
 
 def test_scenario_5_camry_le_saved_but_no_mileage_entered_yet(client, conn):
@@ -177,3 +245,6 @@ def test_scenario_5_camry_le_saved_but_no_mileage_entered_yet(client, conn):
     result = run_recommend(client, conn, vehicle_id)
     for service_type in (OIL, ROTATION, BRAKES):
         assert result[service_type] == NO_LABEL
+    # Known gap (#119): nothing has ever been logged, so the live dashboard
+    # has nothing to show for this vehicle at all.
+    assert live_labels(client, vehicle_id) == {}
