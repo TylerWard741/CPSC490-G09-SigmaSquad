@@ -15,6 +15,7 @@ import pytest
 from label_rule import DUE_NOW, DUE_SOON, OVERDUE, WHEN_CONVENIENT
 from recommendation_engine import recommend
 from recommendation_window import recommended_window
+from test_service_intervals import trim_id
 
 CAMRY_LE = 1
 THREE_TYPES = {"Oil change", "Tire rotation", "Brake inspection"}
@@ -28,17 +29,9 @@ def conn(db_path):
 
 
 @pytest.fixture
-def civic_ex(db_path):
+def civic_ex(conn):
     """Trim id of the 2019 Honda Civic EX, the seeded vehicle with no intervals."""
-    connection = sqlite3.connect(db_path)
-    try:
-        return connection.execute(
-            "SELECT t.id FROM vehicle_trims t JOIN models m ON m.id = t.model_id "
-            "JOIN makes k ON k.id = m.make_id "
-            "WHERE k.name = 'Honda' AND m.name = 'Civic' AND t.year = 2019 AND t.trim = 'EX'"
-        ).fetchone()[0]
-    finally:
-        connection.close()
+    return trim_id(conn, "Honda", "Civic", 2019, "EX")
 
 
 def rec(service_type, mileage):
