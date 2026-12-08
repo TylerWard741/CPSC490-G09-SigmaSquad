@@ -28,10 +28,10 @@
 |                                                                                    | Story points | Stories |
 | ---------------------------------------------------------------------------------- | ------------- | ------- |
 | Planned (every issue carrying the Sprint 4 milestone, inferred from `sp:` labels) | 47            | 20      |
-| Completed (closed as of this snapshot, Dec 7)                                     | 19            | 12      |
-| Open at this snapshot (#13, #31, #32, #34, #36, #37, #38, #135; `sp:`-bearing issues only) | 28 | 8 |
+| Completed (closed as of this snapshot, Dec 7, including #31/#34 closed tonight as bookkeeping catch-up) | 29 | 14 |
+| Open at this snapshot (#13, #32, #36, #37, #38, #135; `sp:`-bearing issues only) | 18 | 6 |
 
-12 completed + 8 open = 20 planned. Child tasks under a story (#91, #117,
+14 completed + 6 open = 20 planned. Child tasks under a story (#91, #117,
 #118, #119) and #125, which has a parent (#32) so correctly carries no
 `sp:` of its own, are real Sprint 4 work but carry no points, so they're
 excluded
@@ -58,6 +58,7 @@ from this table by design, not dropped by mistake.
 | ---- | --------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------ |
 | #134 | #37/#117/#118 Dashboard alerts, mileage window             | @emilyvlsco  | Review requested (Tyler, Ethan); zero reviews submitted as of this snapshot                |
 | #128 | Part of #119/#38 Five-scenario end-to-end validation       | @TylerWard741 | Mathieu/Ethan's Dec 2-3 approvals were dismissed by a new commit (Dec 7 night) scoping it to scenarios 2-4 against the live endpoint; needs fresh review |
+| #142 | #125 Add vehicle nickname editing to the dashboard         | @TylerWard741 | Reviewers requested (Ethan, Mathieu); opened Dec 7 night, not yet reviewed |
 
 ## Merged shortly after the boundary
 
@@ -65,18 +66,28 @@ from this table by design, not dropped by mistake.
 | --- | --- | --- | --- |
 | #135 Move epic/story citations to §2, link #106, drop template line | @TylerWard741 | #136 | Dec 8, 03:08 |
 
+## Closed by hand, Dec 7 (bookkeeping catch-up from Sprint 3)
+
+Both of these were fully built and merged during Sprint 3 itself; only the
+issue close was missing. Not new Sprint 4 work, but worth recording why
+they left the carried-over list tonight instead of staying "decision
+pending."
+
+| Story | Owner | Evidence | Closed |
+| --- | --- | --- | --- |
+| #31 Objective 1.3: entry/import interface | @emilyvlsco | All 7 criteria checked live on GitHub; built by #85/#86/#87, merged via PR #88/#94/#97 in Sprint 3 | Dec 7 |
+| #34 Objective 2.1: recommendation engine | @TylerWard741 | All 4 criteria checked live on GitHub; built by #72/#73/#74, merged via PR #93/#95/#96 in Sprint 3, windows landed via #104 | Dec 7 |
+
 ## Carried over, and why
 
 | Story                                      | Owner                   | Status at this snapshot                                                                                            | Decision                 |
 | ------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | #13 Development plan                       | @TylerWard741           | Not started; carried a fourth time                                                                                     | decision pending (Tyler) |
-| #31 Objective 1.3: entry/import interface   | @emilyvlsco             | All 7 acceptance criteria checked per sprint-3.md's test evidence; issue still open                                    | decision pending (Tyler) |
-| #32 Objective 1.4: dashboard                 | @ready2pullallnighters  | 8 of 9 criteria checked; criterion 7 (nickname editing) still open as #125, unassigned `sp:`                          | decision pending (Tyler) |
-| #34 Objective 2.1: recommendation engine     | @TylerWard741           | All 4 criteria checked per sprint-3.md's test evidence; issue still open                                               | decision pending (Tyler) |
+| #32 Objective 1.4: dashboard                 | @ready2pullallnighters  | 8 of 9 criteria checked; criterion 7 (nickname editing) now has an open PR (#142), reassigned from Ethan to Tyler who built it tonight | decision pending (Tyler) |
 | #36 Objective 2.3: four status labels        | @Mathieu2303            | Wording synced (#133); code (label_rule.py) merged in Sprint 3; issue still open                                       | decision pending (Tyler) |
 | #37 Objective 2.4: dashboard alerts          | @emilyvlsco             | Blocked on PR #134 (open, unreviewed)                                                                                  | blocked on PR #134       |
 | #38 Objective 2.5: five-scenario validation  | @TylerWard741           | Blocked on PR #128 (open, held pending real-endpoint extension)                                                        | blocked on PR #128       |
-| #125 Nickname editing (criterion 7 of #32)   | @ready2pullallnighters  | Has a real `## Parent: #32` in its body (verified via `gh`), so no `sp:` is correct — points already roll up into #32. No PR opened yet | decision pending (Tyler) |
+| #125 Nickname editing (criterion 7 of #32)   | @TylerWard741           | Has a real `## Parent: #32` in its body, so no `sp:` is correct — points roll up into #32. Reassigned from Ethan to Tyler Dec 7 night; PR #142 open | blocked on PR #142       |
 
 ## Loop health (docs/aidlc/loop-engineering.md §8)
 
@@ -105,6 +116,10 @@ _pending — Tyler to fill in from the instructor's Dec 3 readiness sweep and an
 
 Reviews counted are submitted reviews (approve, request changes, or
 comment), including ones later dismissed, same convention as sprint-3.md.
+
+This table was drafted before tonight's final actions (#31, #34, #135
+closed by hand; #136 merged; #142 opened) and hasn't been recomputed
+against them — see the sections above for those, which are current.
 
 ## What we change next sprint
 
