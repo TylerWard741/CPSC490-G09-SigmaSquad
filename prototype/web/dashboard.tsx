@@ -23,7 +23,14 @@ type ServiceRecord = {
 	window_end: number | null;
 };
 
+type Recommendation = {
+	label: string | null;
+	window_start: number | null;
+	window_end: number | null;
+};
+
 type ServiceType = { id: number; name: string };
+
 type VehicleDetail = Vehicle & { current_mileage: number | null };
 
 type Selected = { id: number; label: string };
@@ -40,7 +47,11 @@ type History =
 	| { kind: "idle" }
 	| { kind: "loading" }
 	| { kind: "error" }
-	| { kind: "loaded"; records: ServiceRecord[] };
+	| {
+		kind: "loaded";
+		records: ServiceRecord[];
+		recommendations: Record<string, Recommendation>;
+	};
 
 // Auth is out of scope: this is the demo user seeded by db/init_db.py.
 const USER_ID = 1;
@@ -184,14 +195,25 @@ export function DashboardPage() {
 			const [recordsBody, vehicleBody] = (await Promise.all([
 				api(`/vehicles/${vehicle.id}/service-records`),
 				api(`/vehicles/${vehicle.id}`),
-			])) as [{ service_records: ServiceRecord[] }, { vehicle: VehicleDetail }];
+			])) as [
+				{
+					service_records: ServiceRecord[];
+					recommendations: Record<string, Recommendation>;
+				},
+				{ vehicle: VehicleDetail }
+			];
+
 			if (token !== recordsToken.current) return;
 			// ISO dates (YYYY-MM-DD) sort correctly as strings; newest first.
 			const records = [...recordsBody.service_records].sort((a, b) =>
 				b.service_date.localeCompare(a.service_date),
 			);
 			setEditing(new Set());
-			setHistory({ kind: "loaded", records });
+			setHistory({
+				kind: "loaded",
+				records,
+				recommendations: recordsBody.recommendations ?? {},
+			});
 			setMileage(vehicleBody.vehicle.current_mileage);
 		} catch (error) {
 			if (token !== recordsToken.current) return;
@@ -325,15 +347,9 @@ export function DashboardPage() {
 	const failureList = Object.values(failures);
 	const errorText = [...new Set(failureList.map((failure) => failure.message))].join(" ");
 	const records = history.kind === "loaded" ? history.records : [];
-	const latestRecords = new Map<number, ServiceRecord>();
 
-	for (const record of records) {
-		const previous = latestRecords.get(record.service_type_id);
-
-		if (!previous || record.mileage > previous.mileage) {
-			latestRecords.set(record.service_type_id, record);
-		}
-	}
+	const recommendations =
+	history.kind === "loaded" ? history.recommendations : {};
 
 	const alertPriority: Record<string, number> = {
 		"Overdue": 0,
@@ -347,7 +363,11 @@ export function DashboardPage() {
 		"Due Soon": "bg-yellow-100 text-yellow-800",
 	};
 
-	const alerts = Array.from(latestRecords.values())
+	const alerts = Object.entries(recommendations)
+		.map(([service_type, recommendation]) => ({
+			service_type,
+			...recommendation,
+		}))
 		.filter(record =>
 			record.label === "Overdue" ||
 			record.label === "Due Now" ||
@@ -356,6 +376,7 @@ export function DashboardPage() {
 		.sort((a, b) =>
 			alertPriority[a.label!] - alertPriority[b.label!]
 		);
+
 	// FR-13: name what's missing instead of showing incomplete labels. A
 	// vehicle not being chosen yet is covered by historyMessage below.
 	const missing: string[] = [];
@@ -446,7 +467,7 @@ export function DashboardPage() {
 						</button>
 					</div>
 					{selected && history.kind === "loaded" &&
-    					mileage !== null && records.length > 0 && (
+						mileage !== null && (
 						<section id="dash-alerts" className="mt-6">
 							<h2 className="text-lg font-semibold">
 								Maintenance Alerts
@@ -460,9 +481,9 @@ export function DashboardPage() {
 								<ul className="mt-3 space-y-3">
 									{alerts.map(record => (
 										<li
-											key={record.id}
+											key={record.service_type}
 											className="rounded border p-3"
-											data-alert-id={record.id}
+											data-alert-id={record.service_type}
 										>
 											<div className="flex flex-wrap items-center justify-between gap-2">
 												<span className="font-semibold">

@@ -122,7 +122,7 @@ def test_fr2_list_only_has_the_records_of_that_vehicle(client, vehicle_id):
 
 
 def test_fr2_list_is_empty_for_a_vehicle_without_records(client, vehicle_id):
-    assert client.get(records_url(vehicle_id)).get_json() == {"service_records": []}
+    assert client.get(records_url(vehicle_id)).get_json()["service_records"] == []
 
 
 def test_fr3_update_returns_200_and_saves_the_changes(client, db_path, vehicle_id):
