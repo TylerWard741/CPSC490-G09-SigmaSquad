@@ -63,7 +63,7 @@ def test_ac1_page_is_served_and_makes_come_from_the_database(client, db_path):
 def test_ac2_models_are_only_those_of_the_make(client):
     toyota = client.get(f"/makes/{make_id(client, 'Toyota')}/models")
     honda = client.get(f"/makes/{make_id(client, 'Honda')}/models")
-    assert names(toyota, "models") == ["Camry", "Corolla"]
+    assert names(toyota, "models") == ["Camry", "Corolla", "Highlander", "RAV4", "Tacoma"]
     assert names(honda, "models") == ["Civic"]
 
 

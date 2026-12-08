@@ -8,6 +8,9 @@ we have confirmed yet, so there is no window to store for them.
 
 CAMRY_URL = "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20Camry/pdf/T-MMS-20Camry.pdf"
 COROLLA_URL = "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-21Corolla/pdf/T-MMS-21Corolla.pdf"
+RAV4_URL = "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20RAV4/pdf/T-MMS-20RAV4.pdf"
+HIGHLANDER_URL = "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20Highlander/pdf/T-MMS-20Highlander.pdf"
+TACOMA_URL = "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20Tacoma/pdf/T-MMS-20Tacoma.pdf"
 
 ROTATE = 'Listed as "Rotate tires" under "5,000 miles or 6 months"'
 BRAKES = (
@@ -41,10 +44,35 @@ COROLLA_ROWS = toyota_rows(
     '"the oil change interval is 10,000 miles or 12 months IF 0W-20 (2ZR-FAE engine only) '
     'or 0W-16 (M20A-FKS engine only) MOTOR OIL IS BEING USED"',
 )
+# Added for #139.
+RAV4_ROWS = toyota_rows(
+    RAV4_URL,
+    "PDF p. 40 (printed p. 38)",
+    "PDF p. 58 (printed p. 56)",
+    '"the oil change interval is 10,000 miles or 12 months IF 0W-16 MOTOR OIL IS BEING USED"',
+)
+HIGHLANDER_ROWS = toyota_rows(
+    HIGHLANDER_URL,
+    "PDF p. 39 (printed p. 38)",
+    "PDF p. 57 (printed p. 56)",
+    '"the oil change interval is 10,000 miles or 12 months IF 0W-20 MOTOR OIL IS BEING USED"',
+)
+TACOMA_ROWS = toyota_rows(
+    TACOMA_URL,
+    "PDF p. 40 (printed p. 38)",
+    "PDF p. 58 (printed p. 56)",
+    '"the oil change interval is 10,000 miles or 12 months IF 0W-20 MOTOR OIL IS BEING USED"',
+)
 
 # (make, model, year, trim) -> rows. The guide covers the model, not the trim.
 SERVICE_INTERVALS = {
     ("Toyota", "Camry", 2020, "LE"): CAMRY_ROWS,
     ("Toyota", "Camry", 2020, "SE"): CAMRY_ROWS,
     ("Toyota", "Corolla", 2021, "L"): COROLLA_ROWS,
+    ("Toyota", "RAV4", 2020, "LE"): RAV4_ROWS,
+    ("Toyota", "RAV4", 2020, "XLE"): RAV4_ROWS,
+    ("Toyota", "Highlander", 2020, "LE"): HIGHLANDER_ROWS,
+    ("Toyota", "Highlander", 2020, "XLE"): HIGHLANDER_ROWS,
+    ("Toyota", "Tacoma", 2020, "SR"): TACOMA_ROWS,
+    ("Toyota", "Tacoma", 2020, "SR5"): TACOMA_ROWS,
 }

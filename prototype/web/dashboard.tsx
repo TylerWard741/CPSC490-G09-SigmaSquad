@@ -23,7 +23,14 @@ type ServiceRecord = {
 	window_end: number | null;
 };
 
+type Recommendation = {
+	label: string | null;
+	window_start: number | null;
+	window_end: number | null;
+};
+
 type ServiceType = { id: number; name: string };
+
 type VehicleDetail = Vehicle & { current_mileage: number | null };
 
 type Selected = { id: number; label: string };
@@ -40,7 +47,11 @@ type History =
 	| { kind: "idle" }
 	| { kind: "loading" }
 	| { kind: "error" }
-	| { kind: "loaded"; records: ServiceRecord[] };
+	| {
+		kind: "loaded";
+		records: ServiceRecord[];
+		recommendations: Record<string, Recommendation>;
+	};
 
 // Auth is out of scope: this is the demo user seeded by db/init_db.py.
 const USER_ID = 1;
@@ -184,14 +195,25 @@ export function DashboardPage() {
 			const [recordsBody, vehicleBody] = (await Promise.all([
 				api(`/vehicles/${vehicle.id}/service-records`),
 				api(`/vehicles/${vehicle.id}`),
-			])) as [{ service_records: ServiceRecord[] }, { vehicle: VehicleDetail }];
+			])) as [
+				{
+					service_records: ServiceRecord[];
+					recommendations: Record<string, Recommendation>;
+				},
+				{ vehicle: VehicleDetail }
+			];
+
 			if (token !== recordsToken.current) return;
 			// ISO dates (YYYY-MM-DD) sort correctly as strings; newest first.
 			const records = [...recordsBody.service_records].sort((a, b) =>
 				b.service_date.localeCompare(a.service_date),
 			);
 			setEditing(new Set());
-			setHistory({ kind: "loaded", records });
+			setHistory({
+				kind: "loaded",
+				records,
+				recommendations: recordsBody.recommendations ?? {},
+			});
 			setMileage(vehicleBody.vehicle.current_mileage);
 		} catch (error) {
 			if (token !== recordsToken.current) return;
@@ -325,6 +347,36 @@ export function DashboardPage() {
 	const failureList = Object.values(failures);
 	const errorText = [...new Set(failureList.map((failure) => failure.message))].join(" ");
 	const records = history.kind === "loaded" ? history.records : [];
+
+	const recommendations =
+	history.kind === "loaded" ? history.recommendations : {};
+
+	const alertPriority: Record<string, number> = {
+		"Overdue": 0,
+		"Due Now": 1,
+		"Due Soon": 2,
+	};
+
+	const alertColors: Record<string, string> = {
+		"Overdue": "bg-red-100 text-red-800",
+		"Due Now": "bg-orange-100 text-orange-800",
+		"Due Soon": "bg-yellow-100 text-yellow-800",
+	};
+
+	const alerts = Object.entries(recommendations)
+		.map(([service_type, recommendation]) => ({
+			service_type,
+			...recommendation,
+		}))
+		.filter(record =>
+			record.label === "Overdue" ||
+			record.label === "Due Now" ||
+			record.label === "Due Soon"
+		)
+		.sort((a, b) =>
+			alertPriority[a.label!] - alertPriority[b.label!]
+		);
+
 	// FR-13: name what's missing instead of showing incomplete labels. A
 	// vehicle not being chosen yet is covered by historyMessage below.
 	const missing: string[] = [];
@@ -332,7 +384,11 @@ export function DashboardPage() {
 		if (records.length === 0) missing.push("service history");
 		if (mileage === null) missing.push("current mileage");
 	}
-	const missingDataPrompt = missing.length === 0 ? "" : `Enter ${missing.join(" and ")} to see recommendations.`;
+	const missingDataPrompt = missing.length === 0
+	? ""
+	: missing.length === 1 && missing[0] === "service history"
+		? "Add service history to improve recommendation accuracy."
+		: `Enter ${missing.join(" and ")} to see recommendations.`;
 	const historyMessage =
 		history.kind === "idle"
 			? "Select a vehicle to see its service history."
@@ -414,6 +470,58 @@ export function DashboardPage() {
 							Save mileage
 						</button>
 					</div>
+					{selected && history.kind === "loaded" &&
+						mileage !== null && (
+						<section id="dash-alerts" className="mt-6">
+							<h2 className="text-lg font-semibold">
+								Maintenance Alerts
+							</h2>
+
+							{alerts.length === 0 ? (
+								<p className="mt-2">
+									No maintenance alerts at this time.
+								</p>
+							) : (
+								<ul className="mt-3 space-y-3">
+									{alerts.map(record => (
+										<li
+											key={record.service_type}
+											className="rounded border p-3"
+											data-alert-id={record.service_type}
+										>
+											<div className="flex flex-wrap items-center justify-between gap-2">
+												<span className="font-semibold">
+													{record.service_type}
+												</span>
+
+												<span className={`rounded px-2 py-1 text-sm font-semibold ${alertColors[record.label!]}`}>
+													{record.label}
+												</span>
+											</div>
+
+											{record.window_start != null &&
+												record.window_end != null &&
+												mileage !== null && (
+												<div className="mt-2 space-y-1 text-sm">
+													<p>
+														Mileage window:{" "}
+														{record.window_start.toLocaleString()} -{" "}
+														{record.window_end.toLocaleString()} miles
+													</p>
+
+													<p className="font-medium">
+														{record.label === "Overdue"
+															? `${(mileage - record.window_end).toLocaleString()} miles past due`
+															: `${(record.window_end - mileage).toLocaleString()} miles remaining`}
+													</p>
+												</div>
+											)}
+										</li>
+									))}
+								</ul>
+							)}
+						</section>
+					)}
 					<p id="dash-history-message" className="mt-3" hidden={historyMessage === ""}>
 						{historyMessage}
 					</p>
