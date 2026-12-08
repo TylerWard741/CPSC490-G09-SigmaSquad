@@ -522,9 +522,15 @@ test("a vehicle with records but no mileage prompts for the mileage only", async
 });
 
 test("a vehicle with no records and no mileage prompts for both", async (t) => {
-  const page = await openPage(t);
-  await page.clickVehicle(3);
-  assert.equal(page.missingPrompt(), "Enter service history and current mileage to see recommendations.");
+    const page = await openPage(t);
+    await page.clickVehicle(3);
+    assert.equal(page.missingPrompt(), "Enter service history and current mileage to see recommendations.");
+});
+
+test("a vehicle with mileage but no records prompts to improve recommendation accuracy", async (t) => {
+    const page = await openPage(t, { server: createServer([1, 2, 3], { mileage: { 3: 5001 } }) });
+    await page.clickVehicle(3);
+    assert.equal(page.missingPrompt(), "Add service history to improve recommendation accuracy.");
 });
 
 test("once mileage is entered for a vehicle with records, the prompt clears", async (t) => {

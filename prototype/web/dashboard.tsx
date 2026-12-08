@@ -384,7 +384,11 @@ export function DashboardPage() {
 		if (records.length === 0) missing.push("service history");
 		if (mileage === null) missing.push("current mileage");
 	}
-	const missingDataPrompt = missing.length === 0 ? "" : `Enter ${missing.join(" and ")} to see recommendations.`;
+	const missingDataPrompt = missing.length === 0
+	? ""
+	: missing.length === 1 && missing[0] === "service history"
+		? "Add service history to improve recommendation accuracy."
+		: `Enter ${missing.join(" and ")} to see recommendations.`;
 	const historyMessage =
 		history.kind === "idle"
 			? "Select a vehicle to see its service history."
