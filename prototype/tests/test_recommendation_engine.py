@@ -3,7 +3,8 @@
 Definition of done: "Given a vehicle with service history and current
 mileage, the engine returns a label for each of the three service types."
 FR numbers are from docs/specs/recommendations-and-alerts.md. Trim 1 is the
-2020 Camry LE and trim 10 the 2019 Civic EX (db/init_db.py); the Camry's
+2020 Camry LE (db/init_db.py); the 2019 Civic EX is looked up by name, since
+its id moves when vehicles are added to the seed. The Camry's
 intervals are 5,000 miles for tire rotation and brake inspection and 10,000
 for oil changes (db/service_interval_data.py).
 """
@@ -16,7 +17,6 @@ from recommendation_engine import recommend
 from recommendation_window import recommended_window
 
 CAMRY_LE = 1
-CIVIC_EX = 10
 THREE_TYPES = {"Oil change", "Tire rotation", "Brake inspection"}
 
 
@@ -25,6 +25,20 @@ def conn(db_path):
     connection = sqlite3.connect(db_path)
     yield connection
     connection.close()
+
+
+@pytest.fixture
+def civic_ex(db_path):
+    """Trim id of the 2019 Honda Civic EX, the seeded vehicle with no intervals."""
+    connection = sqlite3.connect(db_path)
+    try:
+        return connection.execute(
+            "SELECT t.id FROM vehicle_trims t JOIN models m ON m.id = t.model_id "
+            "JOIN makes k ON k.id = m.make_id "
+            "WHERE k.name = 'Honda' AND m.name = 'Civic' AND t.year = 2019 AND t.trim = 'EX'"
+        ).fetchone()[0]
+    finally:
+        connection.close()
 
 
 def rec(service_type, mileage):
@@ -92,9 +106,9 @@ def test_fr13_no_current_mileage_gives_no_labels(conn):
     assert all(value["label"] is None for value in result.values())
 
 
-def test_a_trim_with_no_interval_data_gets_no_labels_for_any_type(conn):
+def test_a_trim_with_no_interval_data_gets_no_labels_for_any_type(conn, civic_ex):
     """Honda publishes no mileage interval, so the Civic has no rows (#75)."""
-    result = recommend(conn, CIVIC_EX, 30000, [rec("Oil change", 20000)])
+    result = recommend(conn, civic_ex, 30000, [rec("Oil change", 20000)])
     assert set(result) == THREE_TYPES
     assert all(
         value == {"label": None, "window_start": None, "window_end": None}
@@ -102,28 +116,28 @@ def test_a_trim_with_no_interval_data_gets_no_labels_for_any_type(conn):
     )
 
 
-def test_a_one_time_service_that_has_been_done_has_no_next_window(conn):
+def test_a_one_time_service_that_has_been_done_has_no_next_window(conn, civic_ex):
     conn.execute(
         "INSERT INTO service_intervals (trim_id, service_type_id, window_start_miles, "
         "window_end_miles, repeat_every_miles, source_url, source_page, source_quote) "
         "VALUES (?, (SELECT id FROM service_types WHERE name = 'Oil change'), 1000, 1500, NULL, 'u', 'p', 'q')",
-        (CIVIC_EX,),
+        (civic_ex,),
     )
-    assert recommended_window(conn, CIVIC_EX, "Oil change") == (1000, 1500)
-    assert recommended_window(conn, CIVIC_EX, "Oil change", 1200) is None
+    assert recommended_window(conn, civic_ex, "Oil change") == (1000, 1500)
+    assert recommended_window(conn, civic_ex, "Oil change", 1200) is None
 
 
-def test_the_window_keeps_the_manufacturers_width_when_it_repeats(conn):
+def test_the_window_keeps_the_manufacturers_width_when_it_repeats(conn, civic_ex):
     conn.execute(
         "INSERT INTO service_intervals (trim_id, service_type_id, window_start_miles, "
         "window_end_miles, repeat_every_miles, source_url, source_page, source_quote) "
         "VALUES (?, (SELECT id FROM service_types WHERE name = 'Tire rotation'), 5000, 7500, 5000, 'u', 'p', 'q')",
-        (CIVIC_EX,),
+        (civic_ex,),
     )
-    assert recommended_window(conn, CIVIC_EX, "Tire rotation", 8000) == (13000, 15500)
+    assert recommended_window(conn, civic_ex, "Tire rotation", 8000) == (13000, 15500)
 
 
-def test_the_records_api_gives_a_civic_no_label_and_a_camry_a_real_one(client):
+def test_the_records_api_gives_a_civic_no_label_and_a_camry_a_real_one(client, civic_ex):
     def service_type_id(name):
         types = client.get("/service-types").get_json()["service_types"]
         return next(row["id"] for row in types if row["name"] == name)
@@ -139,4 +153,4 @@ def test_the_records_api_gives_a_civic_no_label_and_a_camry_a_real_one(client):
         return records["service_records"][0]["label"]
 
     assert label_of(CAMRY_LE) == WHEN_CONVENIENT
-    assert label_of(CIVIC_EX) is None
+    assert label_of(civic_ex) is None
