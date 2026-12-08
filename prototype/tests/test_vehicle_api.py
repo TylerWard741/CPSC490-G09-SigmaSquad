@@ -50,20 +50,20 @@ def saved_row_count(db_path):
 
 def test_ac1_page_is_served_and_makes_come_from_the_database(client, db_path):
     assert b'<div id="root">' in client.get("/").data
-    assert names(client.get("/makes"), "makes") == ["Honda", "Toyota"]
+    assert names(client.get("/makes"), "makes") == ["Ford", "Honda", "Subaru", "Toyota"]
 
     # Reads the database, not a list in the code.
     conn = sqlite3.connect(db_path)
-    conn.execute("INSERT INTO makes (name) VALUES ('Ford')")
+    conn.execute("INSERT INTO makes (name) VALUES ('Mazda')")
     conn.commit()
     conn.close()
-    assert names(client.get("/makes"), "makes") == ["Ford", "Honda", "Toyota"]
+    assert names(client.get("/makes"), "makes") == ["Ford", "Honda", "Mazda", "Subaru", "Toyota"]
 
 
 def test_ac2_models_are_only_those_of_the_make(client):
     toyota = client.get(f"/makes/{make_id(client, 'Toyota')}/models")
     honda = client.get(f"/makes/{make_id(client, 'Honda')}/models")
-    assert names(toyota, "models") == ["Camry", "Corolla"]
+    assert names(toyota, "models") == ["Camry", "Corolla", "RAV4"]
     assert names(honda, "models") == ["Civic"]
 
 
@@ -191,7 +191,7 @@ def test_filter_treats_like_wildcards_as_literal_text(client, wildcard):
 def test_filter_input_cannot_inject_sql(client):
     attack = "'; DROP TABLE makes; --"
     assert names(client.get("/makes", query_string={"q": attack}), "makes") == []
-    assert names(client.get("/makes"), "makes") == ["Honda", "Toyota"]
+    assert names(client.get("/makes"), "makes") == ["Ford", "Honda", "Subaru", "Toyota"]
 
 
 @pytest.mark.parametrize("url", [

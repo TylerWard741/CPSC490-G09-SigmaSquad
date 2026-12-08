@@ -42,9 +42,24 @@ COROLLA_ROWS = toyota_rows(
     'or 0W-16 (M20A-FKS engine only) MOTOR OIL IS BEING USED"',
 )
 
+# DRAFT for #139, not seeded. The 2020 RAV4 guide exists at the URL below, but
+# no one has opened it yet: a team member must confirm the 5,000 / 10,000 mile
+# figures, fill in the two page numbers and the exact oil-change quote, then
+# uncomment this and the two RAV4 lines in SERVICE_INTERVALS (and add both
+# trims to COVERED in tests/test_service_intervals.py).
+# RAV4_URL = "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20RAV4/pdf/T-MMS-20RAV4.pdf"
+# RAV4_ROWS = toyota_rows(
+#     RAV4_URL,
+#     "PDF p. ?? (printed p. ??)",  # page with the "5,000 miles or 6 months" list
+#     "PDF p. ??",  # page with the oil change interval sentence
+#     '"<exact quote from the guide>"',
+# )
+
 # (make, model, year, trim) -> rows. The guide covers the model, not the trim.
 SERVICE_INTERVALS = {
     ("Toyota", "Camry", 2020, "LE"): CAMRY_ROWS,
     ("Toyota", "Camry", 2020, "SE"): CAMRY_ROWS,
     ("Toyota", "Corolla", 2021, "L"): COROLLA_ROWS,
+    # ("Toyota", "RAV4", 2020, "LE"): RAV4_ROWS,
+    # ("Toyota", "RAV4", 2020, "XLE"): RAV4_ROWS,
 }
