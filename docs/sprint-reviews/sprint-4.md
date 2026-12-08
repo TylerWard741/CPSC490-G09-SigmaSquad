@@ -3,8 +3,10 @@
 > **Snapshot taken Dec 7, night of the sprint boundary, by Claude at Tyler's
 > request.** Fact tables below are pulled directly from `gh` against the
 > live repo; prose sections are left blank for Tyler to write in his own
-> words, same as sprint-3.md's workflow. Three PRs are still open at this
-> exact boundary (#128, #134, #136) — see "Open at the boundary" below.
+> words, same as sprint-3.md's workflow. Three PRs were open at this exact
+> boundary (#128, #134, #136) — see "Open at the boundary" below. #136
+> merged the same night, just after this snapshot was taken — see "Merged
+> shortly after the boundary," same convention as sprint-3.md.
 
 ## Progress this sprint — the substance
 
@@ -54,8 +56,13 @@ from this table by design, not dropped by mistake.
 | PR   | Story/task                                              | Owner        | Status                                                                                   |
 | ---- | --------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------ |
 | #134 | #37/#117/#118 Dashboard alerts, mileage window             | @emilyvlsco  | Review requested (Tyler, Ethan); zero reviews submitted as of this snapshot                |
-| #128 | Part of #119/#38 Five-scenario end-to-end validation       | @TylerWard741 | Double-approved (Mathieu, Ethan) Dec 2-3; deliberately held open pending a real recommendations endpoint, per Tyler's Dec 2 decision in the PR thread |
-| #136 | #135 Move epic/story citations to §2, link #106            | @TylerWard741 | Reviewers requested (Mathieu, Hector); not yet reviewed                                    |
+| #128 | Part of #119/#38 Five-scenario end-to-end validation       | @TylerWard741 | Mathieu/Ethan's Dec 2-3 approvals were dismissed by a new commit (Dec 7 night) scoping it to scenarios 2-4 against the live endpoint; needs fresh review |
+
+## Merged shortly after the boundary
+
+| Story/task | Owner | PR | Merged (UTC) |
+| --- | --- | --- | --- |
+| #135 Move epic/story citations to §2, link #106, drop template line | @TylerWard741 | #136 | Dec 8, 03:08 |
 
 ## Carried over, and why
 
