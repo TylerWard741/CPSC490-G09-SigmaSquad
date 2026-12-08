@@ -76,4 +76,4 @@ def test_makes_returns_the_seeded_makes(base_url):
     assert status == 200
     assert content_type == "application/json"
     makes = json.loads(body)["makes"]
-    assert [make["name"] for make in makes] == ["Ford", "Honda", "Subaru", "Toyota"]
+    assert [make["name"] for make in makes] == ["Honda", "Toyota"]

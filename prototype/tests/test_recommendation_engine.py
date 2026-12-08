@@ -3,7 +3,7 @@
 Definition of done: "Given a vehicle with service history and current
 mileage, the engine returns a label for each of the three service types."
 FR numbers are from docs/specs/recommendations-and-alerts.md. Trim 1 is the
-2020 Camry LE and trim 4 the 2019 Civic EX (db/init_db.py); the Camry's
+2020 Camry LE and trim 10 the 2019 Civic EX (db/init_db.py); the Camry's
 intervals are 5,000 miles for tire rotation and brake inspection and 10,000
 for oil changes (db/service_interval_data.py).
 """
@@ -16,7 +16,7 @@ from recommendation_engine import recommend
 from recommendation_window import recommended_window
 
 CAMRY_LE = 1
-CIVIC_EX = 4
+CIVIC_EX = 10
 THREE_TYPES = {"Oil change", "Tire rotation", "Brake inspection"}
 
 

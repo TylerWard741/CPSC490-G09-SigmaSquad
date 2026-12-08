@@ -13,13 +13,12 @@ SAMPLE = {
     "Toyota": {
         "Camry": [(2020, "LE"), (2020, "SE")],
         "Corolla": [(2021, "L")],
+        # Catalog breadth for the Sprint 4 demo (#139).
         "RAV4": [(2020, "LE"), (2020, "XLE")],
+        "Highlander": [(2020, "LE"), (2020, "XLE")],
+        "Tacoma": [(2020, "SR"), (2020, "SR5")],
     },
     "Honda": {"Civic": [(2019, "EX"), (2022, "Sport")]},
-    # Catalog breadth for the Sprint 4 demo (#139). No interval rows yet, so
-    # these show no recommendation label, same as the Civic.
-    "Ford": {"F-150": [(2021, "XL"), (2021, "XLT")]},
-    "Subaru": {"Outback": [(2021, "Premium"), (2021, "Limited")]},
 }
 
 # The three version-one service types (#35).
