@@ -148,6 +148,7 @@ export function DashboardPage() {
 	const selectedRef = useRef<Selected | null>(null);
 	const serviceTypes = useRef<ServiceType[] | null>(null);
 	const mileageInput = useRef<HTMLInputElement>(null);
+	const nicknameInput = useRef<HTMLInputElement>(null);
 
 	const setFailure = (key: string, message: string, retry: () => void) =>
 		setFailures((current) => ({ ...current, [key]: { message, retry } }));
@@ -206,6 +207,7 @@ export function DashboardPage() {
 		setHistory({ kind: "loading" });
 		setMileage(null);
 		clearFailure("mileage");
+		clearFailure("nickname");
 		loadRecords(vehicle);
 	}
 
@@ -214,6 +216,7 @@ export function DashboardPage() {
 		recordsToken.current += 1;
 		clearFailure("records");
 		clearFailure("mileage");
+		clearFailure("nickname");
 		setHistory({ kind: "idle" });
 		setMileage(null);
 	}
@@ -242,6 +245,34 @@ export function DashboardPage() {
 		} catch (error) {
 			if (token !== recordsToken.current) return;
 			setFailure("mileage", (error as Error).message, saveMileage);
+		}
+	}
+
+	// Criterion 7 of #32's other half (#125): a nickname edit, like a
+	// mileage edit, saves and shows the updated vehicle. The API already
+	// accepted `nickname` (added saving a vehicle); this was just never
+	// wired up to an input.
+	async function saveNickname() {
+		const vehicle = selectedRef.current;
+		if (!vehicle) return;
+		const raw = nicknameInput.current!.value.trim();
+		if (raw.length > 100) {
+			setFailure("nickname", "Nickname must be at most 100 characters.", saveNickname);
+			return;
+		}
+		clearFailure("nickname");
+		try {
+			const body = (await api(`/vehicles/${vehicle.id}`, {
+				method: "PATCH",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ nickname: raw === "" ? null : raw }),
+			})) as { vehicle: VehicleDetail };
+			if (selectedRef.current?.id !== vehicle.id) return;
+			choose({ id: vehicle.id, label: vehicleLabel(body.vehicle) });
+			await loadVehicles();
+		} catch (error) {
+			if (selectedRef.current?.id !== vehicle.id) return;
+			setFailure("nickname", (error as Error).message, saveNickname);
 		}
 	}
 
@@ -341,6 +372,7 @@ export function DashboardPage() {
 				: history.kind === "loaded" && records.length === 0
 					? "No service records yet."
 					: "";
+	const currentNickname = vehicles?.find((vehicle) => vehicle.id === selected?.id)?.nickname ?? "";
 
 	return (
 		<div>
@@ -396,6 +428,20 @@ export function DashboardPage() {
 					<p id="dash-missing-prompt" className="mt-2" role="status" hidden={missingDataPrompt === ""}>
 						{missingDataPrompt}
 					</p>
+					<div id="dash-nickname-section" className="mt-3" hidden={!selected || history.kind !== "loaded"}>
+						<label htmlFor="dash-nickname-input">Nickname</label>
+						<input
+							key={`${selected?.id}-${currentNickname}`}
+							ref={nicknameInput}
+							id="dash-nickname-input"
+							type="text"
+							maxLength={100}
+							defaultValue={currentNickname}
+						/>
+						<button id="dash-nickname-save" type="button" aria-label="Save nickname" onClick={saveNickname}>
+							Save nickname
+						</button>
+					</div>
 					<div id="dash-mileage-section" className="mt-3" hidden={!selected || history.kind !== "loaded"}>
 						<label htmlFor="dash-mileage-input">Current mileage</label>
 						<p id="dash-mileage-current" className="text-sm">

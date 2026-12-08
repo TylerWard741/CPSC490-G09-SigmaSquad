@@ -64,17 +64,21 @@ function patchRecord(record, body) {
   return json(200, { service_record: { ...record } });
 }
 
-function createServer(saved = [1, 2, 3], { mileage = {} } = {}) {
+function createServer(saved = [1, 2, 3], { mileage = {}, nicknames = {} } = {}) {
   const server = {
     saved: [...saved],
     records: structuredClone(RECORDS),
     mileage: { ...mileage },
+    // Starts from each vehicle's own seeded nickname (VEHICLES[2]'s
+    // "Commuter"), same as the real API; a save overrides it per vehicle.
+    nicknames: { ...nicknames },
     calls: [],
     down: false,
     delays: new Map(),
     confirm: true,
     confirmations: [],
   };
+  const nicknameFor = (id) => (id in server.nicknames ? server.nicknames[id] : VEHICLES[id].nickname ?? null);
   server.fetch = async (href, options = {}) => {
     const method = options.method || "GET";
     server.calls.push({ href, method, body: options.body && JSON.parse(options.body) });
@@ -89,7 +93,7 @@ function createServer(saved = [1, 2, 3], { mileage = {} } = {}) {
     const route = url.pathname;
     let match;
     if (route === "/users/1/vehicles" && method === "GET") {
-      const vehicles = server.saved.map((id) => ({ id, trim_id: id, nickname: null, ...VEHICLES[id] }));
+      const vehicles = server.saved.map((id) => ({ id, trim_id: id, ...VEHICLES[id], nickname: nicknameFor(id) }));
       return json(200, { vehicles });
     }
     if ((match = route.match(/^\/vehicles\/(\d+)\/service-records$/)) && method === "GET") {
@@ -102,18 +106,39 @@ function createServer(saved = [1, 2, 3], { mileage = {} } = {}) {
       if (!server.saved.includes(id)) return json(404, { error: "Vehicle could not be found." });
       if (method === "GET") {
         return json(200, {
-          vehicle: { id, trim_id: id, nickname: null, current_mileage: server.mileage[id] ?? null, ...VEHICLES[id] },
+          vehicle: {
+            id,
+            trim_id: id,
+            ...VEHICLES[id],
+            nickname: nicknameFor(id),
+            current_mileage: server.mileage[id] ?? null,
+          },
         });
       }
       if (method === "PATCH") {
         const body = JSON.parse(options.body);
-        const value = body.current_mileage;
-        if (!(Number.isInteger(value) && value >= 0)) {
-          return json(400, { error: "current_mileage must be an integer of 0 or more." });
+        if ("current_mileage" in body) {
+          const value = body.current_mileage;
+          if (!(Number.isInteger(value) && value >= 0)) {
+            return json(400, { error: "current_mileage must be an integer of 0 or more." });
+          }
+          server.mileage[id] = value;
         }
-        server.mileage[id] = value;
+        if ("nickname" in body) {
+          const value = body.nickname;
+          if (!(value === null || (typeof value === "string" && value.length <= 100))) {
+            return json(400, { error: "nickname must be text of at most 100 characters." });
+          }
+          server.nicknames[id] = value;
+        }
         return json(200, {
-          vehicle: { id, trim_id: id, nickname: null, current_mileage: value, ...VEHICLES[id] },
+          vehicle: {
+            id,
+            trim_id: id,
+            ...VEHICLES[id],
+            nickname: nicknameFor(id),
+            current_mileage: server.mileage[id] ?? null,
+          },
         });
       }
       if (method === "DELETE") {
@@ -216,6 +241,16 @@ async function openPage(t, { server = createServer(), hash = "#dashboard" } = {}
       doc.getElementById("dash-mileage-save").click();
       await settle();
     },
+    nicknameSectionHidden: () => doc.getElementById("dash-nickname-section").hidden,
+    nicknameInputValue: () => doc.getElementById("dash-nickname-input").value,
+    fillNickname(value) {
+      doc.getElementById("dash-nickname-input").value = value;
+    },
+    async saveNickname() {
+      doc.getElementById("dash-nickname-save").click();
+      await settle();
+    },
+    vehicleListText: () => doc.getElementById("dash-vehicles").textContent,
   };
   return page;
 }
@@ -511,6 +546,82 @@ test("switching vehicles shows the newly selected vehicle's own mileage", async 
   assert.equal(page.mileageCurrentText(), "36200 miles.");
   await page.clickVehicle(2);
   assert.equal(page.mileageCurrentText(), "Not entered yet.");
+});
+
+// #125: criterion 7 of #32's other half -- editing a nickname, like editing
+// mileage, saves the change and shows it.
+
+test("a vehicle with no nickname shows an empty input", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(1);
+  assert.equal(page.nicknameSectionHidden(), false);
+  assert.equal(page.nicknameInputValue(), "");
+});
+
+test("a vehicle with a saved nickname shows it", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(2);
+  assert.equal(page.nicknameInputValue(), "Commuter");
+});
+
+test("saving a nickname sends it, shows it, and updates the vehicle list", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(1);
+  page.fillNickname("Road Trip Car");
+  await page.saveNickname();
+
+  const patch = page.server.calls.find(
+    (call) => call.method === "PATCH" && call.href === "/vehicles/1" && "nickname" in call.body,
+  );
+  assert.deepEqual(patch.body, { nickname: "Road Trip Car" });
+  assert.match(page.vehicleListText(), /Road Trip Car/);
+});
+
+test("clearing a nickname sends null and the vehicle list shows the plain name again", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(2);
+  page.fillNickname("");
+  await page.saveNickname();
+
+  const patch = page.server.calls.find(
+    (call) => call.method === "PATCH" && call.href === "/vehicles/2" && "nickname" in call.body,
+  );
+  assert.deepEqual(patch.body, { nickname: null });
+  assert.doesNotMatch(page.vehicleListText(), /Commuter/);
+});
+
+test("a too-long nickname shows an error and sends nothing", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(1);
+  page.fillNickname("x".repeat(101));
+  await page.saveNickname();
+  assert.match(page.error(), /nickname/i);
+  assert.equal(
+    page.server.calls.some((call) => call.method === "PATCH" && call.href === "/vehicles/1" && "nickname" in call.body),
+    false,
+  );
+});
+
+test("when saving a nickname returns 503, Retry saves it", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(1);
+  page.fillNickname("Road Trip Car");
+  page.server.down = true;
+  await page.saveNickname();
+  assert.match(page.error(), /can't be reached/);
+
+  page.server.down = false;
+  await page.click("dash-retry");
+  assert.equal(page.error(), "");
+  assert.match(page.vehicleListText(), /Road Trip Car/);
+});
+
+test("switching vehicles shows the newly selected vehicle's own nickname", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(2);
+  assert.equal(page.nicknameInputValue(), "Commuter");
+  await page.clickVehicle(1);
+  assert.equal(page.nicknameInputValue(), "");
 });
 
 // #74: prompt for missing data instead of showing incomplete labels.
