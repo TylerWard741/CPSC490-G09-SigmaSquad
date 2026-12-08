@@ -1,12 +1,14 @@
 # Sprint 4 review — Nov 17 – Dec 7
 
 > **Snapshot taken Dec 7, night of the sprint boundary, by Claude at Tyler's
-> request.** Fact tables below are pulled directly from `gh` against the
-> live repo; prose sections are left blank for Tyler to write in his own
-> words, same as sprint-3.md's workflow. Three PRs were open at this exact
-> boundary (#128, #134, #136) — see "Open at the boundary" below. #136
-> merged the same night, just after this snapshot was taken — see "Merged
-> shortly after the boundary," same convention as sprint-3.md.
+> request, then updated several times overnight as PRs merged and issues
+> closed in real time.** Fact tables below are pulled directly from `gh`
+> against the live repo; prose sections are left blank for Tyler to write
+> in his own words, same as sprint-3.md's workflow. #136 merged just after
+> the Dec 7 boundary (see "Merged shortly after the boundary"); #134 and
+> #140 merged later the same night and are folded directly into
+> "Completed" and "Closed by hand" below, since this document itself was
+> still being actively updated when they landed.
 
 ## Progress this sprint — the substance
 
@@ -27,15 +29,16 @@
 
 |                                                                                    | Story points | Stories |
 | ---------------------------------------------------------------------------------- | ------------- | ------- |
-| Planned (every issue carrying the Sprint 4 milestone, inferred from `sp:` labels) | 47            | 20      |
-| Completed (closed as of this snapshot, Dec 7, including #31/#34 closed tonight as bookkeeping catch-up) | 29 | 14 |
-| Open at this snapshot (#13, #32, #36, #37, #38, #135; `sp:`-bearing issues only) | 18 | 6 |
+| Planned (every issue carrying the Sprint 4 milestone, inferred from `sp:` labels; recomputed live Dec 7 night, correcting an earlier miscount that missed #126) | 48 | 21 |
+| Completed (closed as of this final Dec 7 night snapshot) | 33 | 16 |
+| Open at this snapshot (#13, #32, #36, #38, #137; `sp:`-bearing issues only) | 15 | 5 |
 
-14 completed + 6 open = 20 planned. Child tasks under a story (#91, #117,
+16 completed + 5 open = 21 planned. Child tasks under a story (#91, #117,
 #118, #119) and #125, which has a parent (#32) so correctly carries no
 `sp:` of its own, are real Sprint 4 work but carry no points, so they're
-excluded
-from this table by design, not dropped by mistake.
+excluded from this table by design, not dropped by mistake. #137 (this
+very task) is counted as open here even though it's nearly done, since
+its own PR hasn't merged yet.
 
 ## Completed (merged PRs, #113 onward — PRs merged in the first hours of Nov 17 were Sprint 3's own crunch overflow and are already counted in sprint-3.md)
 
@@ -51,12 +54,13 @@ from this table by design, not dropped by mistake.
 | #98 Sprint 3 review facts corrected to Nov 16 boundary     | @TylerWard741          | #124 | Dec 2             |
 | #129 File #122, move #18 to Sprint 4                       | @TylerWard741          | #123 | Dec 2             |
 | #98 Release Sprint 2 + Sprint 3 to `main`                  | @TylerWard741          | #110 | Dec 3             |
+| #117, #118, #37 Dashboard alerts list, mileage window      | @emilyvlsco            | #134 | Dec 8 (04:34)     |
+| #139 Expand vehicle catalog (RAV4, Highlander, Tacoma)     | @ready2pullallnighters | #140 | Dec 8 (06:23)     |
 
 ## Open at the boundary (Dec 7 snapshot)
 
 | PR   | Story/task                                              | Owner        | Status                                                                                   |
 | ---- | --------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------ |
-| #134 | #37/#117/#118 Dashboard alerts, mileage window             | @emilyvlsco  | Review requested (Tyler, Ethan); zero reviews submitted as of this snapshot                |
 | #128 | Part of #119/#38 Five-scenario end-to-end validation       | @TylerWard741 | Mathieu/Ethan's Dec 2-3 approvals were dismissed by a new commit (Dec 7 night) scoping it to scenarios 2-4 against the live endpoint; needs fresh review |
 | #142 | #125 Add vehicle nickname editing to the dashboard         | @TylerWard741 | Reviewers requested (Ethan, Mathieu); opened Dec 7 night, not yet reviewed |
 
@@ -66,17 +70,17 @@ from this table by design, not dropped by mistake.
 | --- | --- | --- | --- |
 | #135 Move epic/story citations to §2, link #106, drop template line | @TylerWard741 | #136 | Dec 8, 03:08 |
 
-## Closed by hand, Dec 7 (bookkeeping catch-up from Sprint 3)
+## Closed by hand, Dec 7 night
 
-Both of these were fully built and merged during Sprint 3 itself; only the
-issue close was missing. Not new Sprint 4 work, but worth recording why
-they left the carried-over list tonight instead of staying "decision
-pending."
+#31 and #34 were fully built and merged during Sprint 3 itself; only the
+issue close was missing, caught and fixed tonight. #37 is genuine Sprint 4
+work that finished tonight (PR #134).
 
 | Story | Owner | Evidence | Closed |
 | --- | --- | --- | --- |
 | #31 Objective 1.3: entry/import interface | @emilyvlsco | All 7 criteria checked live on GitHub; built by #85/#86/#87, merged via PR #88/#94/#97 in Sprint 3 | Dec 7 |
 | #34 Objective 2.1: recommendation engine | @TylerWard741 | All 4 criteria checked live on GitHub; built by #72/#73/#74, merged via PR #93/#95/#96 in Sprint 3, windows landed via #104 | Dec 7 |
+| #37 Objective 2.4: dashboard alerts | @emilyvlsco | All 5 criteria checked live on GitHub; built by #117/#118, merged via PR #134 (approved Mathieu, merged by Emily) | Dec 8 |
 
 ## Carried over, and why
 
@@ -85,7 +89,6 @@ pending."
 | #13 Development plan                       | @TylerWard741           | Not started; carried a fourth time                                                                                     | decision pending (Tyler) |
 | #32 Objective 1.4: dashboard                 | @ready2pullallnighters  | 8 of 9 criteria checked; criterion 7 (nickname editing) now has an open PR (#142), reassigned from Ethan to Tyler who built it tonight | decision pending (Tyler) |
 | #36 Objective 2.3: four status labels        | @Mathieu2303            | Wording synced (#133); code (label_rule.py) merged in Sprint 3; issue still open                                       | decision pending (Tyler) |
-| #37 Objective 2.4: dashboard alerts          | @emilyvlsco             | Blocked on PR #134 (open, unreviewed)                                                                                  | blocked on PR #134       |
 | #38 Objective 2.5: five-scenario validation  | @TylerWard741           | Blocked on PR #128 (open, held pending real-endpoint extension)                                                        | blocked on PR #128       |
 | #125 Nickname editing (criterion 7 of #32)   | @TylerWard741           | Has a real `## Parent: #32` in its body, so no `sp:` is correct — points roll up into #32. Reassigned from Ethan to Tyler Dec 7 night; PR #142 open | blocked on PR #142       |
 
