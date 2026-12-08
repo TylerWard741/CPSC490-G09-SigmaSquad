@@ -473,6 +473,10 @@ G8 fails if such an issue exists that this section does not link.
 | [[task:#129]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/129) | Task | File #122 (§3/§4 prose task for Hector) and move #18 to Sprint 4 | -- | @TylerWard741 | Sprint 4 |
 | [[task:#122]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/122) | Task | Write proposal section 3/4 prose from the specs, design docs, and implemented slice | -- | @TamtungOS | Sprint 4 |
 | [[task:#135]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/135) | Task | Move epic/story citations out of section 3/4, link #106, remove stray section 1.2 template line | -- | @TylerWard741 | Sprint 4 |
+| [[task:#137]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/137) | Task | Write the Sprint 4 review (docs/sprint-reviews/sprint-4.md) at the sprint boundary | -- | @TylerWard741 | Sprint 4 |
+| [[task:#139]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/139) | Bug | Expand the vehicle catalog (makes/models/trims) for the Sprint 4 demo | -- | @ready2pullallnighters | Sprint 4 |
+| [[task:#141]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/141) | Bug | Fix prototype/README.md's test order so a fresh clone's pytest run doesn't fail on the missing web build | -- | @TylerWard741 | Sprint 4 |
+| [[task:#144]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/144) | Task | Add Sprint 4 section 4 rows for #137, #139, #141 (gate G8) | -- | @TylerWard741 | Sprint 4 |
 
 ## 5. Project Outcomes
 
