@@ -32,8 +32,9 @@
 | Open at this snapshot (#13, #31, #32, #34, #36, #37, #38, #135; `sp:`-bearing issues only) | 28 | 8 |
 
 12 completed + 8 open = 20 planned. Child tasks under a story (#91, #117,
-#118, #119) and the one standalone task missing its `sp:` label (#125) are
-real Sprint 4 work but carry no points of their own, so they're excluded
+#118, #119) and #125, which has a parent (#32) so correctly carries no
+`sp:` of its own, are real Sprint 4 work but carry no points, so they're
+excluded
 from this table by design, not dropped by mistake.
 
 ## Completed (merged PRs, #113 onward — PRs merged in the first hours of Nov 17 were Sprint 3's own crunch overflow and are already counted in sprint-3.md)
@@ -75,7 +76,7 @@ from this table by design, not dropped by mistake.
 | #36 Objective 2.3: four status labels        | @Mathieu2303            | Wording synced (#133); code (label_rule.py) merged in Sprint 3; issue still open                                       | decision pending (Tyler) |
 | #37 Objective 2.4: dashboard alerts          | @emilyvlsco             | Blocked on PR #134 (open, unreviewed)                                                                                  | blocked on PR #134       |
 | #38 Objective 2.5: five-scenario validation  | @TylerWard741           | Blocked on PR #128 (open, held pending real-endpoint extension)                                                        | blocked on PR #128       |
-| #125 Nickname editing (criterion 7 of #32)   | @ready2pullallnighters  | No PR opened; no `sp:` label assigned despite being a standalone task                                                  | decision pending (Tyler) |
+| #125 Nickname editing (criterion 7 of #32)   | @ready2pullallnighters  | Has a real `## Parent: #32` in its body (verified via `gh`), so no `sp:` is correct — points already roll up into #32. No PR opened yet | decision pending (Tyler) |
 
 ## Loop health (docs/aidlc/loop-engineering.md §8)
 
