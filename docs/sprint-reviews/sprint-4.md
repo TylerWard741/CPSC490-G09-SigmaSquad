@@ -27,7 +27,12 @@
 | ---------------------------------------------------------------------------------- | ------------- | ------- |
 | Planned (every issue carrying the Sprint 4 milestone, inferred from `sp:` labels) | 47            | 20      |
 | Completed (closed as of this snapshot, Dec 7)                                     | 19            | 12      |
-| Open at this snapshot (stories #13, #31, #32, #34, #36, #37, #38, plus task #125 and #135) | 28 (+ #125, no `sp:`) | 9 |
+| Open at this snapshot (#13, #31, #32, #34, #36, #37, #38, #135; `sp:`-bearing issues only) | 28 | 8 |
+
+12 completed + 8 open = 20 planned. Child tasks under a story (#91, #117,
+#118, #119) and the one standalone task missing its `sp:` label (#125) are
+real Sprint 4 work but carry no points of their own, so they're excluded
+from this table by design, not dropped by mistake.
 
 ## Completed (merged PRs, #113 onward — PRs merged in the first hours of Nov 17 were Sprint 3's own crunch overflow and are already counted in sprint-3.md)
 
@@ -43,7 +48,6 @@
 | #98 Sprint 3 review facts corrected to Nov 16 boundary     | @TylerWard741          | #124 | Dec 2             |
 | #129 File #122, move #18 to Sprint 4                       | @TylerWard741          | #123 | Dec 2             |
 | #98 Release Sprint 2 + Sprint 3 to `main`                  | @TylerWard741          | #110 | Dec 3             |
-| #135 Move epic/story citations to §2, link #106, drop template line | @TylerWard741 | #136 | open — review requested, not yet merged |
 
 ## Open at the boundary (Dec 7 snapshot)
 
