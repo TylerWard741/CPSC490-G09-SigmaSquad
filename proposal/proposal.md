@@ -482,6 +482,7 @@ G8 fails if such an issue exists that this section does not link.
 | [[task:#152]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/152) | Task | Redraw Figure 4 (ER diagram) to match the current prototype | -- | @TamtungOS | Sprint 4 |
 | [[task:#153]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/153) | Task | Sharpen Related Work vs. GarageHub and add section-authorship statement to section 7 | -- | @TamtungOS | Sprint 4 |
 | [[task:#154]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/154) | Task | Write remaining section 4 specs — alerts, CSV import, recommendation-engine design, interval sourcing | -- | @Mathieu2303 | Sprint 4 |
+| [[task:#155]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/155) | Task | Link proposal revision tasks #146-#154 in section 4 (gate G8) | -- | @TylerWard741 | Sprint 4 |
 
 ## 5. Project Outcomes
 
