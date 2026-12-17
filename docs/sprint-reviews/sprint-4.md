@@ -4,11 +4,12 @@
 > request, then updated several times overnight as PRs merged and issues
 > closed in real time.** Fact tables below are pulled directly from `gh`
 > against the live repo; prose sections are left blank for Tyler to write
-> in his own words, same as sprint-3.md's workflow. #136 merged just after
-> the Dec 7 boundary (see "Merged shortly after the boundary"); #134 and
-> #140 merged later the same night and are folded directly into
-> "Completed" and "Closed by hand" below, since this document itself was
-> still being actively updated when they landed.
+> in his own words, same as sprint-3.md's workflow. #136, #134, and #140
+> all merged during that same overnight update window (Dec 8, 03:08-06:23
+> UTC) and are folded directly into "Completed" and "Closed by hand"
+> below under one rule: anything merged while this document was still
+> being actively updated that same night counts as part of the live
+> snapshot, regardless of exact minute relative to the Dec 7 boundary.
 
 ## Progress this sprint — the substance
 
@@ -54,6 +55,7 @@ its own PR hasn't merged yet.
 | #98 Sprint 3 review facts corrected to Nov 16 boundary     | @TylerWard741          | #124 | Dec 2             |
 | #129 File #122, move #18 to Sprint 4                       | @TylerWard741          | #123 | Dec 2             |
 | #98 Release Sprint 2 + Sprint 3 to `main`                  | @TylerWard741          | #110 | Dec 3             |
+| #135 Move epic/story citations to §2, link #106, drop template line | @TylerWard741 | #136 | Dec 8 (03:08)     |
 | #117, #118, #37 Dashboard alerts list, mileage window      | @emilyvlsco            | #134 | Dec 8 (04:34)     |
 | #139 Expand vehicle catalog (RAV4, Highlander, Tacoma)     | @ready2pullallnighters | #140 | Dec 8 (06:23)     |
 
@@ -63,12 +65,6 @@ its own PR hasn't merged yet.
 | ---- | --------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------ |
 | #128 | Part of #119/#38 Five-scenario end-to-end validation       | @TylerWard741 | Mathieu/Ethan's Dec 2-3 approvals were dismissed by a new commit (Dec 7 night) scoping it to scenarios 2-4 against the live endpoint; needs fresh review |
 | #142 | #125 Add vehicle nickname editing to the dashboard         | @TylerWard741 | Reviewers requested (Ethan, Mathieu); opened Dec 7 night, not yet reviewed |
-
-## Merged shortly after the boundary
-
-| Story/task | Owner | PR | Merged (UTC) |
-| --- | --- | --- | --- |
-| #135 Move epic/story citations to §2, link #106, drop template line | @TylerWard741 | #136 | Dec 8, 03:08 |
 
 ## Closed by hand, Dec 7 night
 
@@ -111,18 +107,18 @@ _pending — Tyler to fill in from the instructor's Dec 3 readiness sweep and an
 
 | Member                 | Merged PRs                          | Issues closed                          | Reviews given (on this sprint's PRs) |
 | ---------------------- | ------------------------------------ | ---------------------------------------- | ------------------------------------- |
-| @TylerWard741          | 7 (#113, #114, #121, #133, #124, #123, #110) | 6 (#111, #112, #120, #59, #115, #129) | 3                                      |
+| @TylerWard741          | 8 (#113, #114, #121, #133, #124, #123, #110, #136) | 7 (#111, #112, #120, #59, #115, #129, #135) | 3                                      |
 | @TamtungOS             | 1 (#130)                             | 1 (#122)                                  | 11                                     |
 | @Mathieu2303           | 1 (#131)                             | 1 (#101)                                  | 4                                      |
-| @ready2pullallnighters | 1 (#132)                             | 1 (#18)                                   | 5 (plus 1 from `toodols`, same account-hygiene note as before) |
-| @emilyvlsco            | 0 (PR #134 open, not yet merged)     | 0                                         | 1                                      |
+| @ready2pullallnighters | 2 (#132, #140)                       | 2 (#18, #139)                             | 5 (plus 1 from `toodols`, same account-hygiene note as before) |
+| @emilyvlsco            | 1 (#134)                             | 3 (#37, #117, #118)                       | 1                                      |
 
 Reviews counted are submitted reviews (approve, request changes, or
 comment), including ones later dismissed, same convention as sprint-3.md.
-
-This table was drafted before tonight's final actions (#31, #34, #135
-closed by hand; #136 merged; #142 opened) and hasn't been recomputed
-against them — see the sections above for those, which are current.
+"Issues closed" counts the exact `Closes #N` issues named in that
+person's own merged PR bodies, the same rule this table already used —
+it does not include #31/#34 (fully built in Sprint 3, only the hand
+close happened tonight) or #142 (not yet merged).
 
 ## What we change next sprint
 
