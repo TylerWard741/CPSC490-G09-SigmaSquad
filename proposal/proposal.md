@@ -602,7 +602,7 @@ ChatGPT helped to search for official sources used in writing Section 4 of this 
 
 Claude was used to check grammar and correctness for Sections 5 and 6.
 
-AI tools assisted with drafting four subsections of Section 4.5: CSV import, recommendation engine design, dashboard alerts, and interval sourcing. Claude prepared notes from the prototype code, checked the draft against the code and the Toyota guides, and revised it. Claude also corrected statements in Sections 4.4 to 4.7 that no longer matched the prototype, and generated Figures 3 and 6 through 9.
+AI tools assisted with drafting four subsections of Section 4.5: CSV import, recommendation engine design, dashboard alerts, and interval sourcing. Claude prepared notes from the prototype code, checked the draft against the code and the Toyota guides, and revised it. Claude also corrected statements in Sections 4.4 to 4.7 that no longer matched the prototype, and generated Figures 3 through 9.
 
 ## 8. References
 
