@@ -13,7 +13,6 @@ and trim, then save the vehicle to an account. Details are in
 | `tests/test_service_records_api.py` | API tests for service types, service records and the vehicle read, update and delete endpoints (pytest) |
 | `label_rule.py`, `tests/test_label_rule.py` | Status-label rule for [#72](../../../issues/72) and its tests |
 | `tests/ui/` | Page tests (`node --test` with jsdom) |
-| `login.py`, `tests/test_login.py` | The course's example, to be removed by #54 |
 
 You need Python 3.12 and Node 20 or newer. Node builds the page Flask
 serves and the page tests; without a build, two pytest tests also fail,
@@ -69,7 +68,7 @@ without it (#141).
 
 ```bash
 npm install             # once -- builds web/dist via postinstall
-python -m pytest -q     # API tests and the course's login example
+python -m pytest -q     # API tests
 npm test                # page tests
 ```
 
