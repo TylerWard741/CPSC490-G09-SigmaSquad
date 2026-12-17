@@ -1,0 +1,13 @@
+flowchart TB
+a["Owner chooses a file"] --> b{".csv file?"}
+b -->|No| e1["Error: upload a .csv file"]
+b -->|Yes| c{"Has service_date, mileage<br/>and service_type columns?"}
+c -->|No| e2["Error names the<br/>missing columns"]
+c -->|Yes| d{"Check each row:<br/>valid?"}
+d -->|No| e3["Row number and reason shown<br/>Row is not saved"]
+d -->|Yes| f["Row marked ready to import"]
+f --> g["Owner confirms the import"]
+g --> h["Each row sent to the API<br/>one at a time"]
+h --> i{"API accepts<br/>the row?"}
+i -->|Yes| j["Row saved to the vehicle's history"]
+i -->|No| k["Row marked with<br/>the API's message"]
