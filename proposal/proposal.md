@@ -510,6 +510,7 @@ Hours are derived from the story points of the objectives. Each story point coun
 | 1.3 Service History Interface | Signed in users can enter and import service history to their account | @emilyvlsco | 10 | Spring, Sprint 2 |
 | 1.4 Dashboard | Users can edit vehicles, nickname, mileage, and service records on a responsive dashboard on mobile and desktop | @ready2pullallnighters | 10 | Spring, Sprint 2 |
 | 1.5 Tests | Automated tests in TypeScript and Python cover vehicle selection, service history, API endpoints | @TamtungOS | 6 | Spring, Sprint 3 |
+| 1.6 Accounts and sign-in | Users can create accounts on the app and see vehicles only on their account | @ready2pullallnighters | 10 | Spring, Sprint 1 |
 | 2.1 Recommendation Engine | Recommendation engine gives next service and due mileage for any vehicle with published intervals | @TylerWard741 | 10 | Spring, Sprint 3 |
 | 2.2 Three Service Types | Every vehicle has service intervals for all of the three service types in the vehicle database or marked as having no fixed schedule | @ready2pullallnighters | 6 | Spring, Sprint 3 |
 | 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 6 | Spring, Sprint 4 |
