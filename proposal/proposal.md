@@ -519,13 +519,15 @@ Hours are derived from the story points of the objectives. Each story point coun
 
 ### Dependencies
 
-- 1.6 → 1.1, 1.3
-- 1.2 → 1.3, 1.4
-- 1.1 → 1.3, 2.1
-- 2.2 → 2.1 → 2.3 → 2.4
-- 1.4 → 2.4
-- 1.1–1.4 → 1.5
-- 2.1–2.4 → 2.5
+Objectives depend on other features, below is a dependency graph.
+
+- 1.6 Accounts and sign-in → 1.1 Vehicle selection, 1.3 Service History Interface
+- 1.2 API → 1.3 Service History Interface, 1.4 Dashboard
+- 1.1 Vehicle selection → 1.3 Service History Interface, 2.1 Recommendation Engine
+- 2.2 Three Service Types → 2.1 Recommendation Engine → 2.3 Status Labels → 2.4 Dashboard Alerts
+- 1.4 Dashboard → 2.4 Dashboard Alerts
+- 1.1–1.4 → 1.5 Tests
+- 2.1–2.4 → 2.5 Validate Simulated Scenarios
 - Hosting → online access
 
 ### Risks
