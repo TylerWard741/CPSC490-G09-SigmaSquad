@@ -501,7 +501,7 @@ After completing the steps, open http://127.0.0.1:5000 in a browser.
 ## 6. Project Timeline
 
 Work for 491 reuses work done in the prototype. Assuming prototype work is complete, remaining work is unmet requirements, tests, and hardening. Build order is presumed to be the objectives as they are, in order, mirroring build order in the prototype.
-Most objectives by the end of Fall's Sprint 4 will be built to a functional degree, so hours are assumed to be a standard 10 which may contract or lengthen depending on how much is left to polish.
+Hours are derived from the story points of the objectives. Each story point counts for 2 hours.
 
 | Task (objective) | Milestone | Owner | Est. hours | Spring phase |
 |---|---|---|---|---|
