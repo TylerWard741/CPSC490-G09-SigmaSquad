@@ -521,6 +521,12 @@ Hours are derived from the story points of the objectives. Each story point coun
 
 - Honda Civic has no mileage-based service intervals, and instead uses Maintenance Minder. Without having status labels, app would silently fail to deliver on an advertised purpose for Civic owners. We should support a mechanism for a vehicle having no fixed schedule.
 
+### Stretch features
+
+- **Automatic mileage tracking.** The app keeps track of mileage without the owner having to manually add it in.
+- **DIY maintenance logs.** Include who did it, cost, and parts, and whether the service record was self-done.
+- **Parts finder.** Use the known vehicle information to filter parts for the user
+
 ## 7. AI Usage
 
 AI tools were used in the proposal. Requirements were dictated by voice-to-text on iPhone using the Apple Notes application, which was copied then pasted into Claude Code. Claude highlighted worthwhile quotes of things relevant to the proposal, and sorted them under the template headings. Claude made two word corrections, changing "rotors" to “disc brakes,” and changed "avoided" to “voided”. Claude was not responsible for writing any other text in the proposal. Claude was also used for research on competitor apps. Its work was independently checked with human research on competitors from the given sources.
