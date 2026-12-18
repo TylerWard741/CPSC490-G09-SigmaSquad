@@ -509,12 +509,12 @@ Most objectives by the end of Fall's Sprint 4 will be built to a functional degr
 | 1.2 API | Client submits a service record and receives 201 with it saved | @TamtungOS | 10 | Spring, Sprint 1 |
 | 1.3 Service History Interface | Signed in users can enter and import service history to their account | @emilyvlsco | 10 | Spring, Sprint 2 |
 | 1.4 Dashboard | Users can edit vehicles, nickname, mileage, and service records on a responsive dashboard on mobile and desktop | @ready2pullallnighters | 10 | Spring, Sprint 2 |
-| 1.5 Tests | Automated tests in TypeScript and Python cover vehicle selection, service history, API endpoints | @TamtungOS | 10 | Spring, Sprint 3 |
+| 1.5 Tests | Automated tests in TypeScript and Python cover vehicle selection, service history, API endpoints | @TamtungOS | 6 | Spring, Sprint 3 |
 | 2.1 Recommendation Engine | Recommendation engine gives next service and due mileage for any vehicle with published intervals | @TylerWard741 | 10 | Spring, Sprint 3 |
-| 2.2 Three Service Types | Every vehicle has service intervals for all of the three service types in the vehicle database or marked as having no fixed schedule | @ready2pullallnighters | 10 | Spring, Sprint 3 |
-| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 10 | Spring, Sprint 4 |
-| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 10 | Spring, Sprint 4 |
-| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 10 | Spring, Sprint 4 |
+| 2.2 Three Service Types | Every vehicle has service intervals for all of the three service types in the vehicle database or marked as having no fixed schedule | @ready2pullallnighters | 6 | Spring, Sprint 3 |
+| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 6 | Spring, Sprint 4 |
+| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 6 | Spring, Sprint 4 |
+| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 6 | Spring, Sprint 4 |
 
 ## 7. AI Usage
 
