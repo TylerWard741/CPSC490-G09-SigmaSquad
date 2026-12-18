@@ -528,7 +528,6 @@ Objectives depend on other features, below is a dependency graph.
 - 1.4 Dashboard → 2.4 Dashboard Alerts
 - 1.1–1.4 → 1.5 Tests
 - 2.1–2.4 → 2.5 Validate Simulated Scenarios
-- Hosting → online access
 
 ### Risks
 
