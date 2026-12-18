@@ -517,6 +517,10 @@ Hours are derived from the story points of the objectives. Each story point coun
 | 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 6 | Spring, Sprint 4 |
 | 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 6 | Spring, Sprint 4 |
 
+### Risks
+
+- Honda Civic has no mileage-based service intervals, and instead uses Maintenance Minder. Without having status labels, app would silently fail to deliver on an advertised purpose for Civic owners. We should support a mechanism for a vehicle having no fixed schedule.
+
 ## 7. AI Usage
 
 AI tools were used in the proposal. Requirements were dictated by voice-to-text on iPhone using the Apple Notes application, which was copied then pasted into Claude Code. Claude highlighted worthwhile quotes of things relevant to the proposal, and sorted them under the template headings. Claude made two word corrections, changing "rotors" to “disc brakes,” and changed "avoided" to “voided”. Claude was not responsible for writing any other text in the proposal. Claude was also used for research on competitor apps. Its work was independently checked with human research on competitors from the given sources.
