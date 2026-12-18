@@ -517,6 +517,17 @@ Hours are derived from the story points of the objectives. Each story point coun
 | 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 6 | Spring, Sprint 4 |
 | 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 6 | Spring, Sprint 4 |
 
+### Dependencies
+
+- 1.6 → 1.1, 1.3
+- 1.2 → 1.3, 1.4
+- 1.1 → 1.3, 2.1
+- 2.2 → 2.1 → 2.3 → 2.4
+- 1.4 → 2.4
+- 1.1–1.4 → 1.5
+- 2.1–2.4 → 2.5
+- Hosting → online access
+
 ### Risks
 
 - Honda Civic has no mileage-based service intervals, and instead uses Maintenance Minder. Without having status labels, app would silently fail to deliver on an advertised purpose for Civic owners. We should support a mechanism for a vehicle having no fixed schedule.
