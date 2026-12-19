@@ -97,11 +97,28 @@ work that finished tonight (PR #134).
 
 ## Prototype increment
 
-_pending — Tyler to describe in his own words._
+> **Note:** these are Tyler's own facts, picked from a multiple-choice prompt
+> under deadline pressure (Dec 19) rather than free-dictated — re-read before
+> the final submission and reword in your own voice if anything reads wrong.
+
+The dashboard now shows status labels (Due Soon, Due Now, Overdue) with each
+service's mileage window and miles remaining or past due (#117, #118, #37).
+The vehicle catalog was expanded with the RAV4, Highlander, and Tacoma, each
+with sourced interval data, on top of the existing Camry, Corolla, and Civic
+(#139). Vehicle nickname editing shipped (#125), and a five-scenario
+end-to-end test suite now validates the recommendation engine against real
+API calls (#119, #38).
 
 ## Feedback we received, and what we did about it
 
-_pending — Tyler to fill in from the instructor's Dec 3 readiness sweep and any other feedback this sprint._
+> **Note:** same caveat as above — picked from multiple choice, reword if needed.
+
+The instructor's Preview-paper feedback came back and the team filed nine
+revision tasks from it (#146-#154, tracked for linking by #155): rewriting
+the Abstract and Problem Statements, adding cited evidence, redrawing
+Figures 3-5, writing the remaining section 4 specs, fixing section 6, and
+sharpening Related Work and section 7's authorship statement. Most of these
+were still being worked through as this document was written.
 
 ## Contribution snapshot (Nov 17 – Dec 7, real Sprint 4 work only; excludes Sprint 3's own Nov 17 crunch overflow already counted in sprint-3.md)
 
@@ -122,4 +139,12 @@ close happened tonight) or #142 (not yet merged).
 
 ## What we change next sprint
 
-_pending — Tyler to fill in (this carries into CPSC 491, not another Sprint 4-style boundary)._
+> **Note:** same caveat as above — picked from multiple choice, reword if needed.
+
+Work needs to spread across the sprint instead of landing in the final 48
+hours. That pattern has repeated every sprint this semester (Sprint 2,
+Sprint 3, and again here), and it's the direct cause of the recurring
+Transparency-lens deduction, since late work also means card status jumps
+straight to Done with no time in In Progress or In Review. Starting earlier
+in CPSC 491 — targeting a merged PR by the sprint's midpoint instead of the
+last two days — should fix both at once.
