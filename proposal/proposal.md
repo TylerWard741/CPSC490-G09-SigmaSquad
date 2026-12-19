@@ -477,6 +477,16 @@ G8 fails if such an issue exists that this section does not link.
 | [[bug:#139]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/139) | Bug | Expand the vehicle catalog (makes/models/trims) for the Sprint 4 demo | #29 | @ready2pullallnighters | Sprint 4 |
 | [[bug:#141]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/141) | Bug | Fix prototype/README.md's test order so a fresh clone's pytest run doesn't fail on the missing web build | #54 | @TylerWard741 | Sprint 4 |
 | [[task:#144]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/144) | Task | Add Sprint 4 section 4 rows for #137, #139, #141 (gate G8) | -- | @TylerWard741 | Sprint 4 |
+| [[task:#146]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/146) | Task | Rewrite proposal section 1 (Introduction) — split paragraphs, third person, fix typos | -- | @TylerWard741 | Sprint 4 |
+| [[task:#147]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/147) | Task | Rewrite the Abstract to match section 2's actual V1 scope | -- | @emilyvlsco | Sprint 4 |
+| [[task:#148]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/148) | Task | Add cited evidence to section 1.2 Problem Statements | -- | @emilyvlsco | Sprint 4 |
+| [[task:#149]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/149) | Task | Rewrite section 5 (Project Outcomes) with measured results, testing, conclusion, user manual | -- | @ready2pullallnighters | Sprint 4 |
+| [[task:#150]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/150) | Task | Fix section 6 (Timeline) flat-hours estimate and sign-in scope conflict | -- | @ready2pullallnighters | Sprint 4 |
+| [[task:#151]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/151) | Task | Redraw Figure 3 (architecture diagram) to match the current prototype | -- | @Mathieu2303 | Sprint 4 |
+| [[task:#152]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/152) | Task | Redraw Figure 4 (ER diagram) to match the current prototype | -- | @TamtungOS | Sprint 4 |
+| [[task:#153]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/153) | Task | Sharpen Related Work vs. GarageHub and add section-authorship statement to section 7 | -- | @TamtungOS | Sprint 4 |
+| [[task:#154]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/154) | Task | Write remaining section 4 specs — alerts, CSV import, recommendation-engine design, interval sourcing | -- | @Mathieu2303 | Sprint 4 |
+| [[task:#155]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/155) | Task | Link proposal revision tasks #146-#154 in section 4 (gate G8) | -- | @TylerWard741 | Sprint 4 |
 
 ## 5. Project Outcomes
 
