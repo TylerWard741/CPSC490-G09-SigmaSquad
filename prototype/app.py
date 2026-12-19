@@ -20,6 +20,7 @@ from werkzeug.exceptions import HTTPException
 
 from db.init_db import init_db
 from label_rule import label
+from recommendation_engine import recommend
 from recommendation_window import recommended_window
 
 DEFAULT_DB_PATH = Path(__file__).parent / "db" / "app.db"
@@ -395,7 +396,16 @@ def create_app(db_path=DEFAULT_DB_PATH) -> Flask:
             (vehicle_id,),
         )
         records = [with_label(row, vehicle) for row in _rows(rows)]
-        return jsonify({"service_records": records})
+        recommendations = recommend(
+            get_db(),
+            vehicle["trim_id"],
+            vehicle["current_mileage"],
+            records,
+        )
+        return jsonify({
+            "service_records": records,
+            "recommendations": recommendations,
+        })
 
     @app.post("/vehicles/<int:vehicle_id>/service-records")
     def create_service_record(vehicle_id):

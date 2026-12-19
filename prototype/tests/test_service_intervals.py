@@ -12,7 +12,12 @@ from db.init_db import DEMO_USER_ID, SAMPLE
 SERVICE_TYPES = ("Oil change", "Tire rotation", "Brake inspection")
 
 # Trims whose manufacturer source has been found. Honda Civics are not here yet.
-COVERED = [("Toyota", "Camry", 2020, "LE"), ("Toyota", "Camry", 2020, "SE"), ("Toyota", "Corolla", 2021, "L")]
+COVERED = [
+    ("Toyota", "Camry", 2020, "LE"), ("Toyota", "Camry", 2020, "SE"), ("Toyota", "Corolla", 2021, "L"),
+    ("Toyota", "RAV4", 2020, "LE"), ("Toyota", "RAV4", 2020, "XLE"),
+    ("Toyota", "Highlander", 2020, "LE"), ("Toyota", "Highlander", 2020, "XLE"),
+    ("Toyota", "Tacoma", 2020, "SR"), ("Toyota", "Tacoma", 2020, "SR5"),
+]
 
 
 @pytest.fixture

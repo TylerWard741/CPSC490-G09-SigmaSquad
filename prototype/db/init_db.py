@@ -10,7 +10,14 @@ DB_DIR = Path(__file__).parent
 DB_PATH = DB_DIR / "app.db"
 
 SAMPLE = {
-    "Toyota": {"Camry": [(2020, "LE"), (2020, "SE")], "Corolla": [(2021, "L")]},
+    "Toyota": {
+        "Camry": [(2020, "LE"), (2020, "SE")],
+        "Corolla": [(2021, "L")],
+        # Catalog breadth for the Sprint 4 demo (#139).
+        "RAV4": [(2020, "LE"), (2020, "XLE")],
+        "Highlander": [(2020, "LE"), (2020, "XLE")],
+        "Tacoma": [(2020, "SR"), (2020, "SR5")],
+    },
     "Honda": {"Civic": [(2019, "EX"), (2022, "Sport")]},
 }
 
