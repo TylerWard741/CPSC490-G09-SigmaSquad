@@ -505,7 +505,7 @@ After completing the steps, open http://127.0.0.1:5000 in a browser.
 ## 6. Project Timeline
 
 Work for 491 reuses work done in the prototype. Assuming prototype work is complete, remaining work is unmet requirements, tests, and hardening. Build order is presumed to be the objectives as they are, in order, mirroring build order in the prototype.
-Most objectives by the end of Fall's Sprint 4 will be built to a functional degree, so hours are assumed to be a standard 10 which may contract or lengthen depending on how much is left to polish.
+Hours are derived from the story points of the objectives. Each story point counts for 2 hours.
 
 | Task (objective) | Milestone | Owner | Est. hours | Spring phase |
 |---|---|---|---|---|
@@ -513,12 +513,35 @@ Most objectives by the end of Fall's Sprint 4 will be built to a functional degr
 | 1.2 API | Client submits a service record and receives 201 with it saved | @TamtungOS | 10 | Spring, Sprint 1 |
 | 1.3 Service History Interface | Signed in users can enter and import service history to their account | @emilyvlsco | 10 | Spring, Sprint 2 |
 | 1.4 Dashboard | Users can edit vehicles, nickname, mileage, and service records on a responsive dashboard on mobile and desktop | @ready2pullallnighters | 10 | Spring, Sprint 2 |
-| 1.5 Tests | Automated tests in TypeScript and Python cover vehicle selection, service history, API endpoints | @TamtungOS | 10 | Spring, Sprint 3 |
+| 1.5 Tests | Automated tests in TypeScript and Python cover vehicle selection, service history, API endpoints | @TamtungOS | 6 | Spring, Sprint 3 |
+| 1.6 Accounts and sign-in | Users can create accounts on the app and see vehicles only on their account | @ready2pullallnighters | 10 | Spring, Sprint 1 |
 | 2.1 Recommendation Engine | Recommendation engine gives next service and due mileage for any vehicle with published intervals | @TylerWard741 | 10 | Spring, Sprint 3 |
-| 2.2 Three Service Types | Every vehicle has service intervals for all of the three service types in the vehicle database or marked as having no fixed schedule | @ready2pullallnighters | 10 | Spring, Sprint 3 |
-| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 10 | Spring, Sprint 4 |
-| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 10 | Spring, Sprint 4 |
-| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 10 | Spring, Sprint 4 |
+| 2.2 Three Service Types | Every vehicle has service intervals for all of the three service types in the vehicle database or marked as having no fixed schedule | @ready2pullallnighters | 6 | Spring, Sprint 3 |
+| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 6 | Spring, Sprint 4 |
+| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 6 | Spring, Sprint 4 |
+| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 6 | Spring, Sprint 4 |
+
+### Dependencies
+
+Objectives depend on other features, below is a dependency graph.
+
+- 1.6 Accounts and sign-in → 1.1 Vehicle selection, 1.3 Service History Interface
+- 1.2 API → 1.3 Service History Interface, 1.4 Dashboard
+- 1.1 Vehicle selection → 1.3 Service History Interface, 2.1 Recommendation Engine
+- 2.2 Three Service Types → 2.1 Recommendation Engine → 2.3 Status Labels → 2.4 Dashboard Alerts
+- 1.4 Dashboard → 2.4 Dashboard Alerts
+- 1.1–1.4 → 1.5 Tests
+- 2.1–2.4 → 2.5 Validate Simulated Scenarios
+
+### Risks
+
+- Honda Civic has no mileage-based service intervals, and instead uses Maintenance Minder. Without having status labels, app would silently fail to deliver on an advertised purpose for Civic owners. We should support a mechanism for a vehicle having no fixed schedule.
+
+### Stretch features
+
+- **Automatic mileage tracking.** The app keeps track of mileage without the owner having to manually add it in.
+- **DIY maintenance logs.** Include who did it, cost, and parts, and whether the service record was self-done.
+- **Parts finder.** Use the known vehicle information to filter parts for the user
 
 ## 7. AI Usage
 
