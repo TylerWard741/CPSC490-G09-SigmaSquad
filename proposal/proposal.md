@@ -520,6 +520,17 @@ npm test
 | CSV import | 9 / 9 |
 | Make and model filtering responds within 1 second | 2 / 2 |
 
+### User manual
+
+1. Open the app in the browser, refer to the above setup instructions
+2. You start on the add a vehicle page, otherwise, press the "Add a vehicle" link
+3. Pick vehicle details, then press Save
+4. Go back to dashboard by the dashboard link
+5. Click on the newly added vehicle
+6. Click the vehicle, enter current mileage, then press save mileage
+7. On the vehicle, manually add a service history by specifying date, mileage, service, then press save service record
+8. Read the labels
+
 ## 6. Project Timeline
 
 Work for 491 reuses work done in the prototype. Assuming prototype work is complete, remaining work is unmet requirements, tests, and hardening. Build order is presumed to be the objectives as they are, in order, mirroring build order in the prototype.
