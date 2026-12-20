@@ -90,6 +90,8 @@ Enable users to identify their exact vehicle, enter or import its service histor
 
 **1.5.** Create automated tests covering vehicle selection, service-history entry and import, and maintenance-record API endpoints, with all tests passing in continuous integration (CI). ([[story:#33]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/33))
 
+**1.6.** Implement account creation and sign-in so that users can create accounts on the app and see vehicles only on their own account. ([[story:#158]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/158))
+
 **Goal 2: Scheduled Maintenance Recommendations & Alerts** (Epic [[epic:#28]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/28))
 
 Provide accurate, mileage-based maintenance recommendations and clearly communicate when maintenance is urgent versus when it can be completed at the user's convenience.
