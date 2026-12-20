@@ -502,6 +502,23 @@ python app.py
 
 After completing the steps, open http://127.0.0.1:5000 in a browser.
 
+Repository: https://github.com/TylerWard741/CPSC490-G09-SigmaSquad
+
+### Testing and results
+
+```
+cd prototype
+python -m pytest tests
+npm test
+```
+
+| Suite | Passed |
+|---|---|
+| Backend API and recommendation logic (pytest) | 200 / 200 |
+| Frontend UI (node --test) | 94 / 95 |
+| Five simulated vehicle scenarios (objective 2.5) | 5 / 5 |
+| CSV import | 9 / 9 |
+
 ## 6. Project Timeline
 
 Work for 491 reuses work done in the prototype. Assuming prototype work is complete, remaining work is unmet requirements, tests, and hardening. Build order is presumed to be the objectives as they are, in order, mirroring build order in the prototype.
