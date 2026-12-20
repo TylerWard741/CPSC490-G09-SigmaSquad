@@ -515,7 +515,7 @@ npm test
 | Suite | Passed |
 |---|---|
 | Backend API and recommendation logic (pytest) | 200 / 200 |
-| Frontend UI (node --test) | 94 / 95 |
+| Frontend UI (node --test) | 95 / 95 |
 | Five simulated vehicle scenarios (objective 2.5) | 5 / 5 |
 | CSV import | 9 / 9 |
 | Make and model filtering responds within 1 second | 2 / 2 |
