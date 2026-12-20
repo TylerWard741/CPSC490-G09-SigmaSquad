@@ -224,9 +224,9 @@ Figure 3 shows how the browser, Flask backend, recommendation engine, and SQLite
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
 ```
 
-Figure 4 shows how the vehicle catalog, saved vehicles, and maintenance history are related. A make can have several models, and each model can have several years and trims. When an owner saves a vehicle, their service records belong to that saved vehicle. The diagram reflects an earlier version of the database design. The service_types and service_records tables are now part of the prototype. The table shown as schedule_rules was implemented as service_intervals and holds the documented mileage intervals used in recommendations. [[task:#52]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/52) [[task:#75]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/75) [[task:#81]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/81)
+Figure 4 shows how the vehicle catalog, saved vehicles, and maintenance history are related. A make can have several models, and each model can have several years and trims. When an owner saves a vehicle, their service records belong to that saved vehicle. [[task:#52]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/52) [[task:#75]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/75) [[task:#81]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/81)
 
-![Figure 4 — Entity-Relationship Model.](../docs/design/diagrams/er-model.png){alt="Vehicle catalog, saved vehicles, service records, and the maintenance schedules in the original database design"}
+![Figure 4 — Entity-Relationship Model.](../docs/design/diagrams/er-model.png){alt="Vehicle catalog, saved vehicles, service records, and the maintenance schedules."}
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
