@@ -1,16 +1,18 @@
 flowchart TB
 subgraph browser["User's browser"]
-spa["React single-page app<br/>TypeScript, Tailwind, Vite<br/>prototype/web (#54)"]
+sel["Vehicle selection page<br/>TypeScript"]
+spa["Dashboard, service entry and CSV import<br/>React, TypeScript, Tailwind"]
 end
 subgraph server["Server side (hosting not decided)"]
-api["Flask REST API (Python)<br/>vehicle and service-record CRUD<br/>(#30)"]
-engine["Recommendation engine<br/>next service, due mileage, status label<br/>(#34, #36)"]
-db[("SQLite database<br/>prototype/db/app.db (#29)")]
-seed["Schema and seed script<br/>prototype/db/init_db.py (#29)"]
+api["Flask REST API (Python)<br/>vehicle and service-record CRUD, validation<br/>prototype/app.py"]
+engine["Recommendation engine (Python)<br/>mileage window and status label<br/>prototype/recommendation_engine.py"]
+db[("SQLite database<br/>prototype/db/app.db")]
+seed["Schema and seed script<br/>catalog and service intervals<br/>prototype/db/init_db.py"]
 end
-spa -.->|"REST calls"| api
-api -.->|"calls"| engine
-api -.->|"reads and writes"| db
+sel -->|"REST calls (JSON)"| api
+spa -->|"REST calls (JSON)"| api
+api -->|"trim, mileage, records"| engine
+engine -->|"label and window per service"| api
+api -->|"reads and writes"| db
+engine -->|"reads service intervals"| db
 seed -->|"creates and seeds"| db
-classDef planned stroke-dasharray:6 4;
-class api,engine planned;

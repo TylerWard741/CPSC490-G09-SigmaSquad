@@ -1,0 +1,11 @@
+flowchart LR
+subgraph team["Recorded by the team"]
+direction TB
+a["Manufacturer maintenance guide"] --> b["service_interval_data.py<br/>window, repeat interval,<br/>URL, page, quote"]
+end
+subgraph app["Used by the prototype"]
+direction TB
+d["init_db.py"] -->|"seeds"| e[("service_intervals<br/>table")]
+e -->|"read by"| f["Recommendation engine"]
+end
+team --> app

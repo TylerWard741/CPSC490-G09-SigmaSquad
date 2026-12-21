@@ -1,0 +1,14 @@
+flowchart TB
+a["Dashboard loads a vehicle's records<br/>and recommendations"] --> q{"Current mileage<br/>entered?"}
+q -->|No| p["Prompt for missing mileage<br/>No alert section"]
+q -->|Yes| c{"Where is the mileage<br/>against the window?"}
+c -->|"Past the end"| o["Overdue (red)"]
+c -->|"Start through end"| n["Due Now (orange)"]
+c -->|"1 to 500 miles<br/>before start"| s["Due Soon (yellow)"]
+c -->|"No window stored"| nn["No label<br/>Not shown as an alert"]
+c -->|"More than 500 miles<br/>before start"| w["When Convenient<br/>Not shown as an alert"]
+o --> op["Show window and miles past due"]
+n --> rp["Show window and miles remaining<br/>to the end"]
+s --> rp
+op --> z["Alerts listed in order:<br/>Overdue, Due Now, Due Soon"]
+rp --> z
