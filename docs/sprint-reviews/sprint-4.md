@@ -12,8 +12,7 @@
 > (Prototype increment, Feedback we received, What we change next sprint)
 > were filled in on Dec 19-20 using a multiple-choice shortcut under
 > deadline pressure rather than free dictation — see each section's own
-> note. **Prototype moved** is still genuinely blank, waiting on Tyler's
-> own words.
+> note. **Prototype moved** is Tyler's own words, dictated Dec 20.
 
 ## Progress this sprint — the substance
 
@@ -28,7 +27,7 @@
 | §1.2, §3, §4 | 75 epic/story citations moved out of §3/§4 into §2 only; #106 linked; stray template line removed | proposal.md (#136, closes #135) |
 | `main` | Sprint 2 + Sprint 3 released to `main` (#110) — paper and prototype both current there | main |
 
-**Prototype moved:** _pending — Tyler to describe in his own words._
+**Prototype moved:** With the current prototype, users can view upcoming service recommendations on the dashboard, they can see status labels/alerts tied to those service recommendations, they can choose from more vehicles, and they can test five different scenarios.
 
 ## Velocity
 
