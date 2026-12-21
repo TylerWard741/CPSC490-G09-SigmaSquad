@@ -69,12 +69,21 @@ function createServer(saved = [1, 2, 3], { mileage = {} } = {}) {
     saved: [...saved],
     records: structuredClone(RECORDS),
     mileage: { ...mileage },
+    // Nicknames saved through PATCH (#32); unset ids keep VEHICLES' nickname.
+    nicknames: {},
     calls: [],
     down: false,
     delays: new Map(),
     confirm: true,
     confirmations: [],
   };
+  const vehicleOf = (id) => ({
+    id,
+    trim_id: id,
+    nickname: null,
+    ...VEHICLES[id],
+    ...(id in server.nicknames ? { nickname: server.nicknames[id] } : {}),
+  });
   server.fetch = async (href, options = {}) => {
     const method = options.method || "GET";
     server.calls.push({ href, method, body: options.body && JSON.parse(options.body) });
@@ -89,7 +98,7 @@ function createServer(saved = [1, 2, 3], { mileage = {} } = {}) {
     const route = url.pathname;
     let match;
     if (route === "/users/1/vehicles" && method === "GET") {
-      const vehicles = server.saved.map((id) => ({ id, trim_id: id, nickname: null, ...VEHICLES[id] }));
+      const vehicles = server.saved.map(vehicleOf);
       return json(200, { vehicles });
     }
     if ((match = route.match(/^\/vehicles\/(\d+)\/service-records$/)) && method === "GET") {
@@ -102,8 +111,16 @@ function createServer(saved = [1, 2, 3], { mileage = {} } = {}) {
       if (!server.saved.includes(id)) return json(404, { error: "Vehicle could not be found." });
       if (method === "GET") {
         return json(200, {
-          vehicle: { id, trim_id: id, nickname: null, current_mileage: server.mileage[id] ?? null, ...VEHICLES[id] },
+          vehicle: { ...vehicleOf(id), current_mileage: server.mileage[id] ?? null },
         });
+      }
+      if (method === "PATCH" && "nickname" in JSON.parse(options.body)) {
+        const { nickname } = JSON.parse(options.body);
+        if (!(nickname === null || (typeof nickname === "string" && nickname.length <= 100))) {
+          return json(400, { error: "nickname must be text of 100 characters or fewer, or null." });
+        }
+        server.nicknames[id] = nickname;
+        return json(200, { vehicle: { ...vehicleOf(id), current_mileage: server.mileage[id] ?? null } });
       }
       if (method === "PATCH") {
         const body = JSON.parse(options.body);
@@ -113,7 +130,7 @@ function createServer(saved = [1, 2, 3], { mileage = {} } = {}) {
         }
         server.mileage[id] = value;
         return json(200, {
-          vehicle: { id, trim_id: id, nickname: null, current_mileage: value, ...VEHICLES[id] },
+          vehicle: { ...vehicleOf(id), current_mileage: value },
         });
       }
       if (method === "DELETE") {
@@ -214,6 +231,15 @@ async function openPage(t, { server = createServer(), hash = "#dashboard" } = {}
     },
     async saveMileage() {
       doc.getElementById("dash-mileage-save").click();
+      await settle();
+    },
+    nicknameValue: () => doc.getElementById("dash-nickname-input").value,
+    historyTitle: () => doc.getElementById("dash-history-title").textContent,
+    fillNickname(value) {
+      doc.getElementById("dash-nickname-input").value = value;
+    },
+    async saveNickname() {
+      doc.getElementById("dash-nickname-save").click();
       await settle();
     },
   };
@@ -546,4 +572,62 @@ test("a vehicle with both records and a saved mileage shows no prompt", async (t
   const page = await openPage(t, { server: createServer([1, 2, 3], { mileage: { 1: 36200 } }) });
   await page.clickVehicle(1);
   assert.equal(page.missingPrompt(), "");
+});
+
+// #32: the nickname can be edited on the dashboard.
+
+test("a vehicle's saved nickname fills the nickname field", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(2);
+  assert.equal(page.nicknameValue(), "Commuter");
+  await page.clickVehicle(1);
+  assert.equal(page.nicknameValue(), "");
+});
+
+test("saving a nickname sends it and shows it in the list and the history title", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(1);
+  page.fillNickname("  Daily driver  ");
+  await page.saveNickname();
+
+  const patch = page.server.calls.find((call) => call.method === "PATCH" && call.href === "/vehicles/1");
+  assert.deepEqual(patch.body, { nickname: "Daily driver" });
+  assert.equal(page.vehicleLabels()[0], "Daily driver (2020 Toyota Camry LE)");
+  assert.equal(page.historyTitle(), "Service history: Daily driver (2020 Toyota Camry LE)");
+  assert.equal(page.nicknameValue(), "Daily driver");
+});
+
+test("saving a blank nickname clears it", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(2);
+  page.fillNickname("   ");
+  await page.saveNickname();
+
+  const patch = page.server.calls.find((call) => call.method === "PATCH" && call.href === "/vehicles/2");
+  assert.deepEqual(patch.body, { nickname: null });
+  assert.ok(page.vehicleLabels().includes("2022 Honda Civic Sport"));
+  assert.equal(page.nicknameValue(), "");
+});
+
+test("a nickname over 100 characters shows an error and sends nothing", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(1);
+  page.fillNickname("x".repeat(101));
+  await page.saveNickname();
+  assert.match(page.error(), /100 characters/);
+  assert.equal(page.server.calls.some((call) => call.method === "PATCH" && call.href === "/vehicles/1"), false);
+});
+
+test("when saving a nickname returns 503, Retry saves it", async (t) => {
+  const page = await openPage(t);
+  await page.clickVehicle(1);
+  page.fillNickname("Daily driver");
+  page.server.down = true;
+  await page.saveNickname();
+  assert.match(page.error(), /can't be reached/);
+
+  page.server.down = false;
+  await page.click("dash-retry");
+  assert.equal(page.error(), "");
+  assert.equal(page.vehicleLabels()[0], "Daily driver (2020 Toyota Camry LE)");
 });

@@ -1,0 +1,60 @@
+erDiagram
+direction LR
+makes ||--o{ models : has
+models ||--o{ vehicle_trims : has
+vehicle_trims ||--o{ user_vehicles : identifies
+vehicle_trims ||--o{ service_intervals : "has schedule"
+users ||--o{ user_vehicles : saves
+user_vehicles ||--o{ service_records : "has history"
+service_types ||--o{ service_records : classifies
+service_types ||--o{ service_intervals : "scheduled by"
+makes {
+INTEGER id PK
+TEXT name UK
+}
+models {
+INTEGER id PK
+INTEGER make_id FK
+TEXT name
+}
+vehicle_trims {
+INTEGER id PK
+INTEGER model_id FK
+INTEGER year
+TEXT trim
+}
+users {
+INTEGER id PK
+TEXT email UK
+}
+user_vehicles {
+INTEGER id PK
+INTEGER user_id FK
+INTEGER trim_id FK
+TEXT nickname
+TEXT saved_at
+INTEGER current_mileage
+}
+service_types {
+INTEGER id PK
+TEXT name UK
+}
+service_records {
+INTEGER id PK
+INTEGER vehicle_id FK
+INTEGER service_type_id FK
+TEXT service_date
+INTEGER mileage
+TEXT notes
+}
+service_intervals {
+INTEGER id PK
+INTEGER trim_id FK
+INTEGER service_type_id FK
+INTEGER window_start_miles
+INTEGER window_end_miles
+INTEGER repeat_every_miles
+TEXT source_url
+TEXT source_page
+TEXT source_quote
+}
