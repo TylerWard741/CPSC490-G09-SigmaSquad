@@ -148,6 +148,8 @@ export function DashboardPage() {
 	const [history, setHistory] = useState<History>({ kind: "idle" });
 	// The selected vehicle's current_mileage (#73); null until entered.
 	const [mileage, setMileage] = useState<number | null>(null);
+	// The selected vehicle's nickname (#32); null when it has none.
+	const [nickname, setNickname] = useState<string | null>(null);
 	const [editing, setEditing] = useState<ReadonlySet<number>>(new Set());
 	const [editTypes, setEditTypes] = useState<ServiceType[]>([]);
 	const [status, setStatus] = useState("");
@@ -159,6 +161,7 @@ export function DashboardPage() {
 	const selectedRef = useRef<Selected | null>(null);
 	const serviceTypes = useRef<ServiceType[] | null>(null);
 	const mileageInput = useRef<HTMLInputElement>(null);
+	const nicknameInput = useRef<HTMLInputElement>(null);
 
 	const setFailure = (key: string, message: string, retry: () => void) =>
 		setFailures((current) => ({ ...current, [key]: { message, retry } }));
@@ -215,6 +218,7 @@ export function DashboardPage() {
 				recommendations: recordsBody.recommendations ?? {},
 			});
 			setMileage(vehicleBody.vehicle.current_mileage);
+			setNickname(vehicleBody.vehicle.nickname ?? null);
 		} catch (error) {
 			if (token !== recordsToken.current) return;
 			setHistory((current) => (current.kind === "loaded" ? current : { kind: "error" }));
@@ -227,7 +231,9 @@ export function DashboardPage() {
 		setStatus("");
 		setHistory({ kind: "loading" });
 		setMileage(null);
+		setNickname(null);
 		clearFailure("mileage");
+		clearFailure("nickname");
 		loadRecords(vehicle);
 	}
 
@@ -236,8 +242,10 @@ export function DashboardPage() {
 		recordsToken.current += 1;
 		clearFailure("records");
 		clearFailure("mileage");
+		clearFailure("nickname");
 		setHistory({ kind: "idle" });
 		setMileage(null);
+		setNickname(null);
 	}
 
 	// #73: entering a mileage replaces the stored value (FR-14, enforced by
@@ -264,6 +272,33 @@ export function DashboardPage() {
 		} catch (error) {
 			if (token !== recordsToken.current) return;
 			setFailure("mileage", (error as Error).message, saveMileage);
+		}
+	}
+
+	// #32: a blank nickname clears it; the API caps it at 100 characters.
+	async function saveNickname() {
+		const vehicle = selectedRef.current;
+		if (!vehicle) return;
+		const trimmed = nicknameInput.current!.value.trim();
+		if (trimmed.length > 100) {
+			setFailure("nickname", "Keep the nickname to 100 characters or fewer.", saveNickname);
+			return;
+		}
+		clearFailure("nickname");
+		const token = recordsToken.current;
+		try {
+			const body = (await api(`/vehicles/${vehicle.id}`, {
+				method: "PATCH",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ nickname: trimmed === "" ? null : trimmed }),
+			})) as { vehicle: VehicleDetail };
+			if (token !== recordsToken.current) return;
+			setNickname(body.vehicle.nickname ?? null);
+			choose({ id: vehicle.id, label: vehicleLabel(body.vehicle) });
+			await loadVehicles();
+		} catch (error) {
+			if (token !== recordsToken.current) return;
+			setFailure("nickname", (error as Error).message, saveNickname);
 		}
 	}
 
@@ -468,6 +503,18 @@ export function DashboardPage() {
 						/>
 						<button id="dash-mileage-save" type="button" aria-label="Save mileage" onClick={saveMileage}>
 							Save mileage
+						</button>
+						<label htmlFor="dash-nickname-input" className="mt-3 block">Nickname</label>
+						<input
+							key={`nickname-${selected?.id}-${nickname ?? "none"}`}
+							ref={nicknameInput}
+							id="dash-nickname-input"
+							type="text"
+							maxLength={100}
+							defaultValue={nickname ?? ""}
+						/>
+						<button id="dash-nickname-save" type="button" aria-label="Save nickname" onClick={saveNickname}>
+							Save nickname
 						</button>
 					</div>
 					{selected && history.kind === "loaded" &&
