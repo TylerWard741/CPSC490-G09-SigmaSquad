@@ -13,9 +13,11 @@ Date: 2026-10-09
 
 ## 0. Abstract
 
-Vehicle maintenance and car servicing is essential to the reliability and efficiency of a vehicle.  Despite its importance, the process as a whole can be quite overwhelming.  Automakers provide an owner’s manual, but they do not prioritize conciseness, adaptability, and they do not account for the user's ability to interpret it or the user’s automotive knowledge. After years of operation, car owners will accumulate all kinds of receipts, invoices, and documents that detail services that were already completed. These documents need to be manually accounted for to effectively determine service requirements for a vehicle.  
-To better manage vehicle maintenance records and provide the most accurate logs for car owners, the project proposed focuses on a vehicle maintenance logger.  The logger will prioritize organization, adaptability, and accuracy, all while maintaining a user friendly system.  Users of the maintenance logger will be able to input vehicle specifications into the system: make, model, year, and existing records. The information will be processed, organized, and used to provide logical recommendations for future services. Automatic mileage tracking, DIY maintenance logs, a parts finder, climate based recommendations, and maintenance reminders are a few of the key features proposed. 
-The following proposal will discuss in further detail, the main issue to be solved with current vehicle maintenance processes.  It will examine existing applications and propose a new system with more distinguishing features. The proposal is intended to recommend improvements to already existing features, as well as incorporate newly developed ones. The project's goals and the intended direction for a reliable vehicle management system will also be specifically outlined. 
+Vehicle maintenance and car servicing is essential to the reliability, safety, and efficiency of a vehicle.  Despite its importance, the process as a whole can be quite overwhelming.  Automakers provide an owner’s manual, but they do not prioritize conciseness, adaptability, and they do not account for the user's ability to interpret it or the user’s automotive knowledge. After years of operation, car owners will accumulate all kinds of receipts, invoices, and documents that detail services that were already completed. These documents need to be manually accounted for to effectively determine service requirements for a vehicle.  
+
+To better manage vehicle maintenance records and provide the most accurate logs for car owners, the project proposed focuses on a vehicle maintenance logger. The logger will prioritize organization, adaptability, and accuracy, all while maintaining a user friendly system. Users of the maintenance logger will be able to input vehicle specifications into the system: make, model, year, and trim, as well as manually enter existing service records or import service history through CSV files. The information will be processed, organized, and used to provide logical mileage-based recommendations for future services. These recommendations will be categorized by urgency using four status labels: When Convenient, Due Soon, Due Now, and Overdue. Users will also be able to access their maintenance history and receive maintenance alerts through a responsive dashboard. Automatic mileage tracking, DIY maintenance logs, a parts finder, and climate-based recommendations are intended for future development and are not included in the scope of version one.
+
+The following proposal will discuss in further detail, the main issue to be solved with current vehicle maintenance processes.  It will examine existing applications and propose a new system with more distinguishing features. The Vehicle Maintenance Logger aims to provide an accessible and organized approach to vehicle maintenance while helping owners make more informed servicing decisions.
 
 ## 1. Introduction
 
@@ -59,16 +61,26 @@ Finally, we seek to provide a platform that would act as a central hub for vehic
 
 **P1: Maintenance Record Management**
 
-Vehicle maintenance records can be lengthy, disorganized, and spread across various documents. Manually accessing these records can make it difficult to determine a vehicle's maintenance history. Vehicles of different makes, models, years, and trims require different services at different times. 
+Vehicle maintenance records can be lengthy, disorganized, and spread across various documents. As a vehicle accumulates mileage and undergoes additional services, the amount of documentation increases. Manually accessing and organizing these records can make it difficult for vehicle owners to determine their vehicle's maintenance history and identify previously completed services.
+
+Maintaining accurate service records is also important for financial and warranty-related purposes. According to the Federal Trade Commission (FTC), warranty providers may request documentation of previous maintenance to establish that a vehicle has been properly maintained. Insufficient documentation may result in a warranty claim being denied [17]. This demonstrates the importance of maintaining accessible and accurate records of services such as oil changes, tire rotations, brake maintenance, and inspections.
+
+Vehicles of different makes, models, years, and trims also have different maintenance requirements. Owners managing multiple vehicles may need to maintain separate service histories and consult different manufacturer maintenance schedules. Without a centralized system, identifying relevant information may require manually reviewing multiple documents.
 
 **P2: Determining Maintenance Requirements and Urgency**
 
-Future vehicle services depend on previous services, a vehicle's specifications, and current mileage. Vehicle owners may have difficulty recognizing which services require immediate action and which services can wait. 
+Future vehicle services depend on previously completed services, vehicle specifications, current mileage, and manufacturer-recommended maintenance intervals. Vehicle owners may have difficulty recognizing which services require immediate attention and which services can wait. Without a clear understanding of maintenance requirements, owners may postpone necessary services.
+
+Research demonstrates that delayed vehicle maintenance is a widespread problem. In 2017, the American Automobile Association (AAA) reported that approximately one-third of U.S. drivers skip or delay recommended vehicle maintenance or repairs. AAA also reported that approximately 64 million American drivers would be unable to cover an unexpected vehicle repair without taking on debt [18]. These findings illustrate the potential financial consequences of unexpected vehicle repairs and the importance of preventive maintenance.
+
+A 2023 CARFAX analysis using service records and alerts from 35 million vehicles found that 29% were overdue for oil changes and 44% were overdue for tire rotations [19]. These findings demonstrate that vehicle owners frequently fall behind on routine maintenance, including services that are directly addressed by the Vehicle Maintenance Logger.
 
 | Problem | Addressed by |
 |---|---|
 | P1: Maintenance Record Management | G1: Centralized Vehicle Data & Maintenance Tracking |
 | P2: Determining Maintenance Requirements and Urgency | G2: Scheduled Maintenance Recommendations & Alerts |
+
+The two existing problem statements were retained because they directly correspond to the two primary project goals. Any additional problem statements were determined to be unnecessary for version one, as the existing statements encompass both maintenance record management and scheduled maintenance recommendations.
 
 ## 2. Goals and Objectives
 
@@ -89,6 +101,8 @@ Enable users to identify their exact vehicle, enter or import its service histor
 **1.4.** Build a responsive dashboard that displays each vehicle's maintenance history and supports vehicle and service-record management on desktop and mobile browsers. ([[story:#32]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/32))
 
 **1.5.** Create automated tests covering vehicle selection, service-history entry and import, and maintenance-record API endpoints, with all tests passing in continuous integration (CI). ([[story:#33]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/33))
+
+**1.6.** Implement account creation and sign-in so that users can create accounts on the app and see vehicles only on their own account. ([[story:#158]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/158))
 
 **Goal 2: Scheduled Maintenance Recommendations & Alerts** (Epic [[epic:#28]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/28))
 
@@ -407,82 +421,25 @@ The team can check the calculation and the dashboard display separately before t
 
 The remaining implementation work includes the dashboard alerts, the mileage-window display, and nickname editing on the dashboard. There is also work remaining on the automated interface tests and the five simulated vehicle scenarios specified in objective 2.5. Those scenarios will bring vehicle selection, service records, current mileage, and the expected recommendation into one check. For example, the team will need to establish that a service completed at a different mileage from the manufacturer’s original schedule leads to the correct next recommendation for the selected vehicle. This will allow the team to compare the result shown to the owner with the records and interval used to produce it. [[task:#91]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/91) [[task:#117]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/117) [[task:#118]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/118) [[task:#119]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/119) [[task:#125]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/125)
 
-### Planned activities — the work items
+### 4.8 Documentation and Process Work
 
-The goals and objectives live in §2 as epics and user stories. **This section
-links every *other* work item: features, enhancements, bugs, tasks, and
-sub-tasks** — the concrete activities that deliver those objectives. CI gate
-G8 fails if such an issue exists that this section does not link.
+> _The paragraphs below were drafted by Claude from each issue's own title, grouped by sprint, as plain factual sentences rather than original writing, per the team's agreed method for finishing process-table content under deadline pressure (Dec 19). Re-read before the final submission and put them in the team's own words._
 
-| Issue | Type | Activity | Parent | Owner | Sprint |
-|-------------|---------------|--------------------------|---------------|--------------------|-------------|
-| [[task:#5]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/5) | Task | Write proposal section 2 Goals and Objectives | -- | @Mathieu2303 | Sprint 1 |
-| [[task:#6]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/6) | Task | Write proposal section 1.1 Related Work as a comparative table plus argument | -- | @TamtungOS | Sprint 1 |
-| [[task:#7]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/7) | Task | Write proposal section 1.2 Problem Statements (P1..Pn) mapped to the goals | -- | @emilyvlsco | Sprint 1 |
-| [[task:#8]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/8) | Task | Rework proposal Abstract and Introduction to match the skeleton and fix known problems | -- | @ready2pullallnighters | Sprint 1 |
-| [[task:#9]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/9) | Task | Fix proposal section 7 AI Usage and section 8 References | -- | @TamtungOS | Sprint 1 |
-| [[task:#10]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/10) | Task | Fill proposal.md header fields and list every Sprint 1 issue in section 4 | -- | @ready2pullallnighters | Sprint 1 |
-| [[task:#11]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/11) | Task | Replace develop's template README with the real project README | -- | @Mathieu2303 | Sprint 1 |
-| [[task:#12]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/12) | Task | Review and merge the instructor's open PRs [2](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/pull/2) and [4](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/pull/4) into develop | -- | @emilyvlsco | Sprint 1 |
-| [[task:#13]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/13) | Task | Fill docs/development-plan.md (team charter, QA rotation, AI rules, risk register) | -- | @TylerWard741 | Sprint 2 |
-| [[task:#14]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/14) | Task | Add the three board views and put every issue on the project board | -- | @TylerWard741 | Sprint 1 |
-| [[task:#15]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/15) | Task | Write the Sprint 1 review (docs/sprint-reviews/sprint-1.md) at the sprint boundary | -- | @TylerWard741 | Sprint 1 |
-| [[task:#19]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/19) | Task | Write the initial HW4 proposal draft and archive it in the repo for the team to refine | -- | @TylerWard741 | Sprint 1 |
-| [[task:#44]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/44) | Task | Convert proposal issue references to typed links and list #16-#18 in section 4 | -- | @TylerWard741 | Sprint 1 |
-| [[task:#46]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/46) | Task | Merge develop into main at the end of Sprint 1 | -- | @TylerWard741 | Sprint 1 |
-| [[task:#16]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/16) | Task | Write proposal section 3 Proposed Approaches | -- | @Mathieu2303 | Sprint 2 |
-| [[task:#17]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/17) | Task | Write proposal section 4 Environment, Resources and Planned Activities (with diagrams) | -- | @emilyvlsco | Sprint 2 |
-| [[task:#49]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/49) | Task | Write the specification for epic #27 (vehicle data and maintenance tracking) | -- | @ready2pullallnighters | Sprint 2 |
-| [[task:#50]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/50) | Task | Write the specification for epic #28 (recommendations and alerts) | -- | @TylerWard741 | Sprint 2 |
-| [[task:#51]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/51) | Task | Draw the architecture and system context diagrams | -- | @Mathieu2303 | Sprint 2 |
-| [[task:#52]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/52) | Task | Draw the ER diagram and the next-service sequence diagram | -- | @TamtungOS | Sprint 2 |
-| [[task:#53]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/53) | Task | Draw the dashboard and entry screen flow | -- | @emilyvlsco | Sprint 2 |
-| [[task:#54]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/54) | Task | Build the prototype skeleton and smoke run | -- | @ready2pullallnighters | Sprint 2 |
-| [[task:#55]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/55) | Task | Update proposal section 4 index and clean up section 1 | -- | @TylerWard741 | Sprint 2 |
-| [[task:#56]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/56) | Task | Write the Sprint 2 review and the release PR | -- | @TylerWard741 | Sprint 2 |
-| [[task:#57]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/57) | Task | Add Sprint 2 task rows to proposal section 4 (gate G8) | -- | @TylerWard741 | Sprint 2 |
-| [[task:#59]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/59) | Task | Change Objective 2.3 from two labels to four (#36, epic #28) | -- | @TylerWard741 | Sprint 2 |
-| [[task:#63]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/63) | Task | Vehicle database schema and seed data | #29 | @Mathieu2303 | Sprint 2 |
-| [[task:#18]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/18) | Task | Write proposal section 5 Project Outcomes and section 6 Project Timeline (the CPSC 491 plan) | -- | @ready2pullallnighters | Sprint 4 |
-| [[task:#72]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/72) | Task | Implement the When Convenient/Due Soon/Due Now/Overdue label rule | #36 | @Mathieu2303 | Sprint 3 |
-| [[task:#73]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/73) | Task | Add current-mileage entry that replaces the stored value and recalculates labels | #34 | @TylerWard741 | Sprint 3 |
-| [[task:#74]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/74) | Task | Prompt the user for missing data before showing recommendation labels | #34 | @TylerWard741 | Sprint 3 |
-| [[task:#75]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/75) | Task | Add recommended-interval reference data for oil changes, tire rotations, and brake inspections | #35 | @ready2pullallnighters | Sprint 3 |
-| [[task:#76]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/76) | Task | Wire the three service types into the recommendation engine's calculation | #35 | @ready2pullallnighters | Sprint 3 |
-| [[task:#77]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/77) | Task | Build the dashboard page listing each vehicle's maintenance history | #32 | @ready2pullallnighters | Sprint 3 |
-| [[task:#78]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/78) | Task | Make the dashboard responsive for mobile screen widths | #32 | @ready2pullallnighters | Sprint 3 |
-| [[task:#79]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/79) | Task | Add dashboard UI to edit and delete vehicles and service records | #32 | @ready2pullallnighters | Sprint 3 |
-| [[task:#80]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/80) | Task | Add Sprint 3 child-task rows to proposal section 4 | -- | @TylerWard741 | Sprint 3 |
-| [[task:#81]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/81) | Task | Build the service-records schema and CRUD API (per vehicle-service-api.md) | #30 | @TamtungOS | Sprint 3 |
-| [[task:#83]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/83) | Task | Add a board-card-movement reminder to shared CLAUDE.md | -- | @TylerWard741 | Sprint 3 |
-| [[task:#85]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/85) | Task | Build the manual service-record entry form | #31 | @emilyvlsco | Sprint 3 |
-| [[task:#86]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/86) | Task | Build the service-history import/upload interface | #31 | @emilyvlsco | Sprint 3 |
-| [[task:#87]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/87) | Task | Display a vehicle's saved maintenance history | #31 | @emilyvlsco | Sprint 3 |
-| [[task:#98]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/98) | Task | Write the Sprint 3 review and open the develop-to-main release PR | -- | @TylerWard741 | Sprint 3 |
-| [[task:#91]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/91) | Task | Write the prototype's UI tests in TypeScript and type-check the prototype | #33 | @Mathieu2303 | Sprint 4 |
-| [[task:#101]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/101) | Task | Add a check_repo_clean.py wrapper so local harness runs match CI | -- | @Mathieu2303 | Sprint 4 |
-| [[task:#106]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/106) | Task | List the epic #27 spec in proposal section 4's documents table (follow-up to #49) | -- | @ready2pullallnighters | Sprint 4 |
-| [[task:#111]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/111) | Task | Fix orphaned issues #91 and #101, and link proposal section 4 for gate G8/G10 | -- | @TylerWard741 | Sprint 4 |
-| [[task:#112]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/112) | Task | Update course files to CPSC490 176a886 (to-word.lua, reference.docx) | -- | @TylerWard741 | Sprint 4 |
-| [[task:#117]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/117) | Task | Build the dashboard alerts list for Due Soon, Due Now, and Overdue services | #37 | @emilyvlsco | Sprint 4 |
-| [[task:#118]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/118) | Task | Show mileage window and miles remaining/past due for each dashboard alert | #37 | @emilyvlsco | Sprint 4 |
-| [[task:#119]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/119) | Task | Write a five-scenario end-to-end test suite for the recommendation engine | #38 | @TylerWard741 | Sprint 4 |
-| [[task:#115]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/115) | Task | Sync Objective 2.4 wording to the four-label system and fill #34/#37/#38 acceptance criteria | -- | @TylerWard741 | Sprint 4 |
-| [[task:#120]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/120) | Task | Break down #37 and #38 into child tasks and link them in proposal section 4 | -- | @TylerWard741 | Sprint 4 |
-| [[task:#126]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/126) | Task | Convert proposal.md typed-link citations to double-bracket format | -- | @TylerWard741 | Sprint 4 |
-| [[task:#129]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/129) | Task | File #122 (§3/§4 prose task for Hector) and move #18 to Sprint 4 | -- | @TylerWard741 | Sprint 4 |
-| [[task:#122]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/122) | Task | Write proposal section 3/4 prose from the specs, design docs, and implemented slice | -- | @TamtungOS | Sprint 4 |
-| [[task:#135]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/135) | Task | Move epic/story citations out of section 3/4, link #106, remove stray section 1.2 template line | -- | @TylerWard741 | Sprint 4 |
-| [[task:#137]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/137) | Task | Write the Sprint 4 review (docs/sprint-reviews/sprint-4.md) at the sprint boundary | -- | @TylerWard741 | Sprint 4 |
-| [[bug:#139]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/139) | Bug | Expand the vehicle catalog (makes/models/trims) for the Sprint 4 demo | #29 | @ready2pullallnighters | Sprint 4 |
-| [[bug:#141]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/141) | Bug | Fix prototype/README.md's test order so a fresh clone's pytest run doesn't fail on the missing web build | #54 | @TylerWard741 | Sprint 4 |
-| [[task:#144]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/144) | Task | Add Sprint 4 section 4 rows for #137, #139, #141 (gate G8) | -- | @TylerWard741 | Sprint 4 |
+Alongside building the prototype, the team filed and completed issues to write the proposal itself, keep the GitHub board and the document in sync with each other, and run the sprint ritual (reviews and releases). The previous subsections cover the prototype's design and implementation; this one covers that supporting work.
+
+In Sprint 1 the team wrote the proposal's early sections and set up the repository: section 2 Goals and Objectives [[task:#5]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/5), the section 1.1 Related Work comparison [[task:#6]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/6), section 1.2 Problem Statements [[task:#7]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/7), a rework of the Abstract and Introduction [[task:#8]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/8), and the AI Usage and References sections [[task:#9]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/9). The team also filled in the proposal's header fields and listed the Sprint 1 issues in this section [[task:#10]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/10), replaced develop's template README with the real project README [[task:#11]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/11), reviewed and merged the instructor's own pull requests into develop [[task:#12]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/12), added the three required board views and put every issue on the board [[task:#14]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/14), wrote the Sprint 1 review [[task:#15]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/15), archived the initial HW4 draft in the repository for the team to refine [[task:#19]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/19), converted the proposal's issue references to typed links [[task:#44]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/44), and merged develop into main at the Sprint 1 boundary [[task:#46]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/46).
+
+In Sprint 2 the team filled out the development plan [[task:#13]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/13), wrote section 3 Proposed Approaches [[task:#16]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/16) and the original section 4 [[task:#17]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/17), and wrote the specifications for epic #27 [[task:#49]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/49) and epic #28 [[task:#50]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/50). The team drew the architecture and system-context diagrams [[task:#51]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/51), the ER and next-service sequence diagrams [[task:#52]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/52), and the dashboard and entry screen flow [[task:#53]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/53), and built the prototype's starting skeleton and smoke run [[task:#54]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/54). The team kept this section current [[task:#55]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/55) [[task:#57]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/57), wrote the Sprint 2 review and opened its release pull request [[task:#56]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/56), and changed Objective 2.3 from two status labels to the four the team actually uses [[task:#59]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/59).
+
+In Sprint 3 the team kept this section current with the sprint's new task rows [[task:#80]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/80), added a reminder about moving board cards as work happens to the shared CLAUDE.md [[task:#83]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/83), and wrote the Sprint 3 review and opened the develop-to-main release pull request [[task:#98]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/98).
+
+In Sprint 4 the team found and fixed two issues that had been filed without a parent connecting them to the chain the proposal and board are checked against [[task:#111]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/111), added a `check_repo_clean.py` wrapper so local harness runs match CI by excluding `node_modules` [[task:#101]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/101), wrote sections 5 and 6 (Project Outcomes and the Project Timeline) [[task:#18]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/18), and separately brought the repository's course files (the Word-export filter and reference document) up to date with the instructor's own repository [[task:#112]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/112). The team also listed the epic #27 specification in this section's document index [[task:#106]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/106), synced Objective 2.4's wording to the four-label system and filled in acceptance criteria for three stories [[task:#115]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/115), broke two of those stories into the child tasks that built them [[task:#120]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/120), converted this file's citations to the double-bracket format the instructor's own guide uses [[task:#126]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/126), filed the task that turned the specifications and design documents into section 3 and 4 prose [[task:#122]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/122), and moved epic and story citations out of sections 3 and 4 [[task:#135]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/135). The team expanded the vehicle catalog for the Sprint 4 demo [[bug:#139]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/139), fixed a gap in the prototype's own test instructions [[bug:#141]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/141), wrote the Sprint 4 review [[task:#137]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/137), and kept this section's rows current as each of those issues was filed [[task:#129]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/129) [[task:#144]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/144).
+
+Following the professor's written feedback on the Nov 29 Preview paper, the team filed nine revision tasks covering the sections and figures that needed the most work before the Final paper: the Introduction [[task:#146]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/146), the Abstract [[task:#147]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/147), the Problem Statements [[task:#148]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/148), Project Outcomes [[task:#149]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/149), the Timeline [[task:#150]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/150), the architecture and ER diagrams [[task:#151]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/151) [[task:#152]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/152), Related Work and section 7's authorship statement [[task:#153]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/153), and the remaining section 4 specifications [[task:#154]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/154), together with the task that linked all nine from this section [[task:#155]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/155). [[task:#162]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/162) replaced that table-row approach, and the one before it, with the paragraphs above.
 
 ## 5. Project Outcomes
 
-Final project materials include this proposal, specification documents for each epic and some stories, our design documents outlining the architecture, user flow, and any graphics, and tests, all found in the GitHub repository. A final project report is also included that evaluates the progress of the group in fulfilling the goals and objectives in this proposal.
-
-The application itself will also be built in this repository. It follows the plan outlined in the spec and design documents. Briefly, we expect a functional web application available on desktop and mobile browsers. The application will allow users to add vehicles and their service records, and modify or delete those entries afterwards. Users may attach service records either by importing from a CSV or manually inputting them. The application uses mileage and service window information sourced from respective vehicles' owner's manuals to give labeled service recommendations. Due soon, due now, and overdue service recommendations furthermore appear as alerts in the user's dashboard.
+The application itself is being built in this repository. It follows the plan outlined in the spec and design documents. The prototype includes a functional web application currently available on localhost, with plans to use hosting to make it available generally on desktop and mobile. The application allows users to add vehicles and their service records, and modify or delete those entries afterwards. Users may attach service records either by importing from a CSV or manually inputting them. The application uses mileage and service window information sourced from respective vehicles' owner's manuals to give labeled service recommendations. Furthermore, service recommendations "Due Soon", "Due Now", and "Overdue" appear as alerts in the user's dashboard.
 
 Our prototype v0 includes source code, database schema, and aforementioned service window information, all included under `prototype`. It covers the dashboard, vehicle selection, manual record entry, importing through CSV, and service recommendation labels. Labels are one of "When Convenient", "Due Soon", "Due Now", or "Overdue". These features are accessible through a frontend user interface and/or a backend API for each operation. Installation steps are:
 
@@ -502,10 +459,41 @@ python app.py
 
 After completing the steps, open http://127.0.0.1:5000 in a browser.
 
+Repository: https://github.com/TylerWard741/CPSC490-G09-SigmaSquad
+
+In the next semester, we will complete the final project. By then, we intend to have all objectives' (1.1-1.6, 2.1-2.5) acceptance criteria and all tests passing. Compared to the prototype, we intend to add user accounts and resolve Civic's lack of service intervals by supporting no-fixed schedules. We will also make decisions on which of our stretch goals are worth proceeding with. The app will be available by hosting on both mobile and desktop. Finally, we will produce a final project report that evaluates the progress of the group in fulfilling the goals and objectives in this proposal.
+
+### Testing and results
+
+```
+cd prototype
+python -m pytest tests
+npm test
+```
+
+| Suite | Passed |
+|---|---|
+| Backend API and recommendation logic (pytest) | 200 / 200 |
+| Frontend UI (node --test) | 95 / 95 |
+| Five simulated vehicle scenarios (objective 2.5) | 5 / 5 |
+| CSV import | 9 / 9 |
+| Make and model filtering responds within 1 second | 2 / 2 |
+
+### User manual
+
+1. Open the app in the browser, refer to the above setup instructions
+2. You start on the add a vehicle page, otherwise, press the "Add a vehicle" link
+3. Pick vehicle details, then press Save
+4. Go back to dashboard by the dashboard link
+5. Click on the newly added vehicle
+6. Click the vehicle, enter current mileage, then press save mileage
+7. On the vehicle, manually add a service history by specifying date, mileage, service, then press save service record
+8. Read the labels
+
 ## 6. Project Timeline
 
 Work for 491 reuses work done in the prototype. Assuming prototype work is complete, remaining work is unmet requirements, tests, and hardening. Build order is presumed to be the objectives as they are, in order, mirroring build order in the prototype.
-Most objectives by the end of Fall's Sprint 4 will be built to a functional degree, so hours are assumed to be a standard 10 which may contract or lengthen depending on how much is left to polish.
+Hours are derived from the story points of the objectives. Each story point counts for 2 hours.
 
 | Task (objective) | Milestone | Owner | Est. hours | Spring phase |
 |---|---|---|---|---|
@@ -513,12 +501,35 @@ Most objectives by the end of Fall's Sprint 4 will be built to a functional degr
 | 1.2 API | Client submits a service record and receives 201 with it saved | @TamtungOS | 10 | Spring, Sprint 1 |
 | 1.3 Service History Interface | Signed in users can enter and import service history to their account | @emilyvlsco | 10 | Spring, Sprint 2 |
 | 1.4 Dashboard | Users can edit vehicles, nickname, mileage, and service records on a responsive dashboard on mobile and desktop | @ready2pullallnighters | 10 | Spring, Sprint 2 |
-| 1.5 Tests | Automated tests in TypeScript and Python cover vehicle selection, service history, API endpoints | @TamtungOS | 10 | Spring, Sprint 3 |
+| 1.5 Tests | Automated tests in TypeScript and Python cover vehicle selection, service history, API endpoints | @TamtungOS | 6 | Spring, Sprint 3 |
+| 1.6 Accounts and sign-in | Users can create accounts on the app and see vehicles only on their account | @ready2pullallnighters | 10 | Spring, Sprint 1 |
 | 2.1 Recommendation Engine | Recommendation engine gives next service and due mileage for any vehicle with published intervals | @TylerWard741 | 10 | Spring, Sprint 3 |
-| 2.2 Three Service Types | Every vehicle has service intervals for all of the three service types in the vehicle database or marked as having no fixed schedule | @ready2pullallnighters | 10 | Spring, Sprint 3 |
-| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 10 | Spring, Sprint 4 |
-| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 10 | Spring, Sprint 4 |
-| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 10 | Spring, Sprint 4 |
+| 2.2 Three Service Types | Every vehicle has service intervals for all of the three service types in the vehicle database or marked as having no fixed schedule | @ready2pullallnighters | 6 | Spring, Sprint 3 |
+| 2.3 Status Labels | A real vehicle in database can be assigned each of the status labels | @Mathieu2303 | 6 | Spring, Sprint 4 |
+| 2.4 Dashboard Alerts | Dashboard has visible alerts and accompanying information with a vehicle whose status label is not "When Convenient" | @emilyvlsco | 6 | Spring, Sprint 4 |
+| 2.5 Validate Simulated Scenarios | System produces correct results for at least 5 diverse simulated vehicle data scenarios. | @TylerWard741 | 6 | Spring, Sprint 4 |
+
+### Dependencies
+
+Objectives depend on other features, below is a dependency graph.
+
+- 1.6 Accounts and sign-in → 1.1 Vehicle selection, 1.3 Service History Interface
+- 1.2 API → 1.3 Service History Interface, 1.4 Dashboard
+- 1.1 Vehicle selection → 1.3 Service History Interface, 2.1 Recommendation Engine
+- 2.2 Three Service Types → 2.1 Recommendation Engine → 2.3 Status Labels → 2.4 Dashboard Alerts
+- 1.4 Dashboard → 2.4 Dashboard Alerts
+- 1.1–1.4 → 1.5 Tests
+- 2.1–2.4 → 2.5 Validate Simulated Scenarios
+
+### Risks
+
+- Honda Civic has no mileage-based service intervals, and instead uses Maintenance Minder. Without having status labels, app would silently fail to deliver on an advertised purpose for Civic owners. We should support a mechanism for a vehicle having no fixed schedule.
+
+### Stretch features
+
+- **Automatic mileage tracking.** The app keeps track of mileage without the owner having to manually add it in.
+- **DIY maintenance logs.** Include who did it, cost, and parts, and whether the service record was self-done.
+- **Parts finder.** Use the known vehicle information to filter parts for the user
 
 ## 7. AI Usage
 
@@ -599,3 +610,9 @@ Claude was used to check grammar and correctness for Sections 5 and 6.
 [15] Pallets Projects. Flask Documentation. https://flask.palletsprojects.com/en/stable/ (accessed Nov. 1, 2026).
 
 [16] OpenJS Foundation. Introduction to Node.js. https://nodejs.org/learn/getting-started/introduction-to-nodejs (accessed Nov. 1, 2026).
+
+[17] Federal Trade Commission. Auto Warranties and Auto Service Contracts. https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts (accessed Dec. 18, 2026).
+
+[18] American Automobile Association (AAA). One-in-Three U.S. Drivers Cannot Pay for an Unexpected Car Repair Bill. April 4, 2017. https://newsroom.aaa.com/2017/04/one-three-u-s-drivers-cannot-pay-unexpected-car-repair-bill/ (accessed Dec. 18, 2026).
+
+[19] CARFAX. CARFAX Data: It's Scary How Many Americans Are Behind on Car Maintenance. October 30, 2023. https://www.prnewswire.com/news-releases/carfax-data-its-scary-how-many-americans-are-behind-on-car-maintenance-301971428.html (accessed Dec. 18, 2026).
