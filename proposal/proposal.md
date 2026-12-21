@@ -427,9 +427,7 @@ Following the professor's written feedback on the Nov 29 Preview paper, the team
 
 ## 5. Project Outcomes
 
-Final project materials include this proposal, specification documents for each epic and some stories, our design documents outlining the architecture, user flow, and any graphics, and tests, all found in the GitHub repository. A final project report is also included that evaluates the progress of the group in fulfilling the goals and objectives in this proposal.
-
-The application itself will also be built in this repository. It follows the plan outlined in the spec and design documents. Briefly, we expect a functional web application available on desktop and mobile browsers. The application will allow users to add vehicles and their service records, and modify or delete those entries afterwards. Users may attach service records either by importing from a CSV or manually inputting them. The application uses mileage and service window information sourced from respective vehicles' owner's manuals to give labeled service recommendations. Due soon, due now, and overdue service recommendations furthermore appear as alerts in the user's dashboard.
+The application itself is being built in this repository. It follows the plan outlined in the spec and design documents. The prototype includes a functional web application currently available on localhost, with plans to use hosting to make it available generally on desktop and mobile. The application allows users to add vehicles and their service records, and modify or delete those entries afterwards. Users may attach service records either by importing from a CSV or manually inputting them. The application uses mileage and service window information sourced from respective vehicles' owner's manuals to give labeled service recommendations. Furthermore, service recommendations "Due Soon", "Due Now", and "Overdue" appear as alerts in the user's dashboard.
 
 Our prototype v0 includes source code, database schema, and aforementioned service window information, all included under `prototype`. It covers the dashboard, vehicle selection, manual record entry, importing through CSV, and service recommendation labels. Labels are one of "When Convenient", "Due Soon", "Due Now", or "Overdue". These features are accessible through a frontend user interface and/or a backend API for each operation. Installation steps are:
 
@@ -448,6 +446,37 @@ python app.py
 ```
 
 After completing the steps, open http://127.0.0.1:5000 in a browser.
+
+Repository: https://github.com/TylerWard741/CPSC490-G09-SigmaSquad
+
+In the next semester, we will complete the final project. By then, we intend to have all objectives' (1.1-1.6, 2.1-2.5) acceptance criteria and all tests passing. Compared to the prototype, we intend to add user accounts and resolve Civic's lack of service intervals by supporting no-fixed schedules. We will also make decisions on which of our stretch goals are worth proceeding with. The app will be available by hosting on both mobile and desktop. Finally, we will produce a final project report that evaluates the progress of the group in fulfilling the goals and objectives in this proposal.
+
+### Testing and results
+
+```
+cd prototype
+python -m pytest tests
+npm test
+```
+
+| Suite | Passed |
+|---|---|
+| Backend API and recommendation logic (pytest) | 200 / 200 |
+| Frontend UI (node --test) | 95 / 95 |
+| Five simulated vehicle scenarios (objective 2.5) | 5 / 5 |
+| CSV import | 9 / 9 |
+| Make and model filtering responds within 1 second | 2 / 2 |
+
+### User manual
+
+1. Open the app in the browser, refer to the above setup instructions
+2. You start on the add a vehicle page, otherwise, press the "Add a vehicle" link
+3. Pick vehicle details, then press Save
+4. Go back to dashboard by the dashboard link
+5. Click on the newly added vehicle
+6. Click the vehicle, enter current mileage, then press save mileage
+7. On the vehicle, manually add a service history by specifying date, mileage, service, then press save service record
+8. Read the labels
 
 ## 6. Project Timeline
 
