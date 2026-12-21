@@ -1,0 +1,14 @@
+flowchart TB
+a["Input: trim, current mileage,<br/>service records"] --> b["For each service type:<br/>find highest recorded mileage M"]
+b --> c{"Interval stored for<br/>this trim and service?"}
+c -->|No| n["No label, no window"]
+c -->|Yes| d{"Service on<br/>record?"}
+d -->|No| f["Window = manufacturer's first window,<br/>counted from 0 miles"]
+d -->|Yes| r{"Repeat interval<br/>stored?"}
+r -->|No| n
+r -->|Yes| w["Window start = M + repeat interval<br/>Window end = start + original width"]
+f --> m{"Current mileage<br/>entered?"}
+w --> m
+m -->|No| n
+m -->|Yes| l["Apply label rule"]
+l --> o["Output: label, window start, window end"]
