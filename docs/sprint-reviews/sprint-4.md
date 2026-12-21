@@ -3,13 +3,17 @@
 > **Snapshot taken Dec 7, night of the sprint boundary, by Claude at Tyler's
 > request, then updated several times overnight as PRs merged and issues
 > closed in real time.** Fact tables below are pulled directly from `gh`
-> against the live repo; prose sections are left blank for Tyler to write
-> in his own words, same as sprint-3.md's workflow. #136, #134, and #140
-> all merged during that same overnight update window (Dec 8, 03:08-06:23
-> UTC) and are folded directly into "Completed" and "Closed by hand"
-> below under one rule: anything merged while this document was still
-> being actively updated that same night counts as part of the live
-> snapshot, regardless of exact minute relative to the Dec 7 boundary.
+> against the live repo. #136, #134, and #140 all merged during that same
+> overnight update window (Dec 8, 03:08-06:23 UTC) and are folded directly
+> into "Completed" and "Closed by hand" below under one rule: anything
+> merged while this document was still being actively updated that same
+> night counts as part of the live snapshot, regardless of exact minute
+> relative to the Dec 7 boundary. Three of the four prose sections
+> (Prototype increment, Feedback we received, What we change next sprint)
+> were filled in on Dec 19-20 using a multiple-choice shortcut under
+> deadline pressure rather than free dictation — see each section's own
+> note. **Prototype moved** is still genuinely blank, waiting on Tyler's
+> own words.
 
 ## Progress this sprint — the substance
 
@@ -105,9 +109,12 @@ The dashboard now shows status labels (Due Soon, Due Now, Overdue) with each
 service's mileage window and miles remaining or past due (#117, #118, #37).
 The vehicle catalog was expanded with the RAV4, Highlander, and Tacoma, each
 with sourced interval data, on top of the existing Camry, Corolla, and Civic
-(#139). Vehicle nickname editing shipped (#125), and a five-scenario
-end-to-end test suite now validates the recommendation engine against real
-API calls (#119, #38).
+(#139). A five-scenario end-to-end test suite now validates the
+recommendation engine against real API calls (#119, #38). Vehicle nickname
+editing (#125) did not ship within this sprint — PR #142 was still open at
+the Dec 7 boundary and was later closed in favor of a fresh rebuild, which
+shipped via PR #165 on Dec 19, after this sprint's boundary — so it is not
+counted as part of this sprint's increment.
 
 ## Feedback we received, and what we did about it
 
