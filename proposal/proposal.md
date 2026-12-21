@@ -31,11 +31,11 @@ The manufacturers lay this all out clearly and specifically in a booklet that al
 
 **The case study:**
 
-One team member's current vehicle, a 2010 Chevy Silverado, was sold to him by his grandparents. They were the original owners and from the day they bought the truck, they saved a record of basically everything regarding the truck throughout its life. Every oil change, new tires, damage repair, and transmission fluid replacement were saved.
+One team member's current vehicle, a 2010 Chevy Silverado, was sold to him by his grandparents. They were the original owners and from the day they bought the truck, they saved almost every record regarding the truck throughout its life. Every oil change, new tires, damage repair, and transmission fluid replacement were saved.
 
 It was a plastic tote bin full of many papers. There are plenty of 8 1/2×11 sized papers, small receipts, pamphlets, the owner's manual, other pink and yellow receipt type papers that are odd sizes, all sorts of documents. This is very useful information to have as the buyer of the vehicle, but the amount of documentation is overwhelming. It would take a lot of dedication to sit down and read through it and use it to determine what sort of service to do next on the vehicle and at what mileage. An app that can process these records with minimal human overhead can save a lot of time.
 
-Not having the information to make the appropriate judgment on the vehicle has its consequences. The Chevy's entire transmission had to be replaced because the fluid was so incredibly bad. If the team member had done a transmission fluid check and flushed it way earlier, then he would have saved himself plenty of money on that transmission replacement, likely avoiding it entirely.
+Not having the information to make the appropriate judgment on the vehicle has its consequences. The Chevy's entire transmission had to be replaced because the fluid was so degraded. If the team member had done a transmission fluid check and flushed it sooner, then he would have saved himself plenty of money on that transmission replacement, likely avoiding it entirely.
 
 **Why this matters:**
 
