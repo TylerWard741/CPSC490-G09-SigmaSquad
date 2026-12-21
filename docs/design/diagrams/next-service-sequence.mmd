@@ -1,24 +1,23 @@
 sequenceDiagram
-  actor U as User
-  participant FE as React frontend
-  participant API as Flask API
-  participant ENG as Recommendation engine
-  participant DB as SQLite
-
-  U->>FE: Open vehicle on dashboard
-  FE->>API: GET /vehicles/{id}/next-service
-  API->>DB: SELECT user_vehicle (trim_id, current_mileage)
-  DB-->>API: vehicle row
-  API->>DB: SELECT schedule_rules WHERE trim_id = ?
-  DB-->>API: interval_miles per service_type
-  API->>DB: SELECT latest service_record per service_type
-  DB-->>API: last mileage per service_type (or none)
-  API->>ENG: current_mileage, rules, last services
-  loop each service_type with a rule
-    ENG->>ENG: due_mileage = (last mileage or 0) + interval_miles
-    ENG->>ENG: miles_left = due_mileage - current_mileage
-    ENG->>ENG: status label (rules open in issue 36)
-  end
-  ENG-->>API: next services with due_mileage, miles_left, label
-  API-->>FE: 200 JSON list
-  FE-->>U: Show next services, soonest first, alert if miles_left at most 500
+actor U as Owner
+participant FE as React dashboard
+participant API as Flask API
+participant ENG as Recommendation engine
+participant DB as SQLite
+U->>FE: Select a vehicle
+FE->>API: GET /vehicles/{id}/service-records
+API->>DB: Read the vehicle (trim, current mileage)
+DB-->>API: Vehicle row
+API->>DB: Read its service records
+DB-->>API: Records, newest first
+API->>ENG: Trim, current mileage, records
+loop Each of the three service types
+ENG->>ENG: Find highest recorded mileage
+ENG->>DB: Read service_intervals for trim and service
+DB-->>ENG: Window and repeat interval, or none
+ENG->>ENG: Calculate next window and label
+end
+ENG-->>API: Label and window per service
+API-->>FE: Records and recommendations (JSON)
+FE->>FE: Calculate miles remaining or past due
+FE-->>U: Show history and alerts, most urgent first
