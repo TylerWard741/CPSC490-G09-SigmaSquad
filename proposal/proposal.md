@@ -522,21 +522,39 @@ Most objectives by the end of Fall's Sprint 4 will be built to a functional degr
 
 ## 7. AI Usage
 
-**Section authorship.** The list below is compiled from the repository's commit history and section tasks, and confirmed by each team member.
+**Section authorship.** The list below is compiled from the repository's commit history and section tasks.
 
-- Abstract and Section 1, Introduction: Ethan Chien ([[task:#8]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/8))
+- Abstract: Ethan Chien ([[task:#8]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/8)), revised by Emily Velasco ([[task:#147]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/147))
+- Section 1, Introduction: Ethan Chien ([[task:#8]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/8)), revised by Tyler Ward ([[task:#146]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/146))
 - Section 1.1, Related Work: Hector Mojica Arevalo ([[task:#6]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/6), [[task:#153]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/153))
 - Section 1.2, Problem Statements: Emily Velasco ([[task:#7]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/7))
 - Section 2, Goals and Objectives: Mathieu Partain-Martinez, revised by Tyler Ward ([[task:#5]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/5))
 - Section 3, Proposed Approaches: first draft by Emily Velasco and Mathieu Partain-Martinez ([[task:#16]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/16)); current prose by Hector Mojica Arevalo ([[task:#122]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/122))
 - Sections 4.1–4.3, Environment, Tools, and Skills: Emily Velasco ([[task:#17]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/17))
-- Sections 4.4–4.7, Architecture, Specifications, Design, and Implementation: Hector Mojica Arevalo ([[task:#122]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/122)); Figure 4 by Hector Mojica Arevalo ([[task:#152]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/152))
+- Sections 4.4–4.7, Architecture, Specifications, Design, and Implementation: Hector Mojica Arevalo ([[task:#122]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/122)), revised by Mathieu Partain-Martinez ([[task:#154]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/154)); Figures 3–9 by Mathieu Partain-Martinez ([[task:#154]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/154))
 - Section 4 tables and specification index: Tyler Ward
 - Sections 5 and 6, Project Outcomes and Timeline: Ethan Chien ([[task:#18]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/18))
 - Sections 7 and 8, AI Usage and References: Hector Mojica Arevalo and Emily Velasco ([[task:#9]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/9))
 - Initial proposal draft and header: Tyler Ward ([[task:#19]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/19))
 
-AI tools were used in the proposal. Requirements were dictated by voice-to-text on iPhone using the Apple Notes application, which was copied then pasted into Claude Code. Claude highlighted worthwhile quotes of things relevant to the proposal, and sorted them under the template headings. Claude made two word corrections, changing "rotors" to “disc brakes,” and changed "avoided" to “voided”. Claude was not responsible for writing any other text in the proposal. Claude was also used for research on competitor apps. Its work was independently checked with human research on competitors from the given sources.
+**How each section was drafted and revised**
+
+The entries for Tyler, Ethan, and Emily were compiled with Claude from the AI-use notes in their pull requests, and Mathieu's entry was edited with Claude.
+
+- **Tyler (Section 4 tables, Section 2 revisions).** Claude drafted the Section 4 table rows and made citation and formatting edits. Exceptions: Claude drafted the wording of Objectives 2.3 and 2.4 from the team's spec, and the Section 4 work-item paragraphs. Tyler approved the objective wording.
+- **Ethan (Sections 1, 5, and 6).** No AI was used on the original Section 1 text. Ethan wrote Sections 5 and 6, and Claude reviewed the drafts for missing content, accuracy, and grammar. Exceptions: Claude calculated the timeline hours, listed dependencies, and added test results and commands.
+- **Emily (Abstract revision, Sections 1.2, 3, and 4.1–4.3).** No AI was used on the abstract revision. ChatGPT helped with grammar, formatting, outlining Section 4, and finding sources. Emily wrote and reviewed the text.
+- **Mathieu (Section 2; Section 4.4 diagrams; Section 4.5 additions).** Mathieu used Claude to brainstorm and organize ideas for the goals and objectives, then wrote the Section 2 text himself. Claude checked grammar, unclear wording, and issue links. The diagrams were created with Claude's assistance: Claude drafted them in Mermaid, and Mathieu checked them. Exceptions: AI tools helped draft four Section 4.5 subsections (CSV import, recommendation engine design, dashboard alerts, and interval sourcing), and Claude revised them and corrected statements in Sections 4.4 to 4.7.
+- **Hector (Sections 1.1, 3, 4.4–4.7, and 7).** Claude assisted with outlines and bullet points for §3 and §4.4–4.7, based on the team's specs and code ([[task:#122]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/122)). Claude also gave bullet points on how we differ from GarageHub for §1.1 ([[task:#153]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/153)). I then wrote §1.1, §3 and §4.4–4.7 prose myself from those notes. Claude cross-checked my drafts against the repository, and the GarageHub claims against its website. Claude and Grammarly were used for grammar and citation checking. After receiving feedback, §1.1 now names a specific technical gap, and §7 has the authorship list ([[task:#153]](https://github.com/TylerWard741/CPSC490-G09-SigmaSquad/issues/153)). Teammates reviewed my work through pull requests.
+
+  Exceptions (text Claude changed or wrote directly):
+
+  - Converted two §4.4 paragraphs from future to present tense.
+  - Corrected the status-label wording in one §3 sentence.
+  - Added missing issue links.
+  - Compiled the authorship list, and drafted the entries for Tyler, Ethan and Emily and the edits to Mathieu's, from PR records and disclosures.
+
+AI tools were used in the proposal. Requirements were dictated by voice-to-text on iPhone using the Apple Notes application, which was copied then pasted into Claude Code. Claude highlighted worthwhile quotes of things relevant to the proposal, and sorted them under the template headings. Claude made two word corrections, changing "rotors" to “disc brakes,” and changed "avoided" to “voided”. Claude was not responsible for writing any other text in the original draft. Claude was also used for research on competitor apps. Its work was independently checked with human research on competitors from the given sources.
 
 Additionally, after writing the original proposal draft, Grammarly was used to verify grammar while Claude was used to verify proper citations were used in writing. For example, when referencing GarageHub's feature set including its receipt importing and platform support, Claude was used to cross-check if our initial citations of [9], [13], and [14] were accurate. If we had to assign a percentage of the work done on this assignment to AI, it would be 10%.
 
@@ -568,15 +586,15 @@ Claude was used to check grammar and correctness for Sections 5 and 6.
 
 [9] GarageHub. GarageHub (home page). https://getgaragehub.com/ (accessed Oct. 4, 2026).
 
-[10] GarageHub. Pricing. https://getgaragehub.com/pricing (accessed Oct. 4, 2026).
+[10] GarageHub. Pricing. https://getgaragehub.com/pricing (accessed Dec. 19, 2026).
 
 [11] GarageHub. Best Car Maintenance Apps 2026: 6 Compared. https://getgaragehub.com/learn/guides/best-car-maintenance-apps/ (accessed Oct. 4, 2026).
 
 [12] MECH AI. MECH AI (home, features, and pricing pages). https://mechai.app/ (accessed Oct. 4, 2026).
 
-[13] GarageHub. History Import. https://getgaragehub.com/features/history-import/ (accessed Oct. 9, 2026).
+[13] GarageHub. History Import. https://getgaragehub.com/features/history-import/ (accessed Dec. 19, 2026).
 
-[14] GarageHub. Car Maintenance Reminders. https://getgaragehub.com/features/maintenance-reminders/ (accessed Oct. 9, 2026).
+[14] GarageHub. Car Maintenance Reminders. https://getgaragehub.com/features/maintenance-reminders/ (accessed Dec. 19, 2026).
 
 [15] Pallets Projects. Flask Documentation. https://flask.palletsprojects.com/en/stable/ (accessed Nov. 1, 2026).
 
