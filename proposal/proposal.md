@@ -61,16 +61,26 @@ Finally, we seek to provide a platform that would act as a central hub for vehic
 
 **P1: Maintenance Record Management**
 
-Vehicle maintenance records can be lengthy, disorganized, and spread across various documents. Manually accessing these records can make it difficult to determine a vehicle's maintenance history. Vehicles of different makes, models, years, and trims require different services at different times. 
+Vehicle maintenance records can be lengthy, disorganized, and spread across various documents. As a vehicle accumulates mileage and undergoes additional services, the amount of documentation increases. Manually accessing and organizing these records can make it difficult for vehicle owners to determine their vehicle's maintenance history and identify previously completed services.
+
+Maintaining accurate service records is also important for financial and warranty-related purposes. According to the Federal Trade Commission (FTC), warranty providers may request documentation of previous maintenance to establish that a vehicle has been properly maintained. Insufficient documentation may result in a warranty claim being denied [17]. This demonstrates the importance of maintaining accessible and accurate records of services such as oil changes, tire rotations, brake maintenance, and inspections.
+
+Vehicles of different makes, models, years, and trims also have different maintenance requirements. Owners managing multiple vehicles may need to maintain separate service histories and consult different manufacturer maintenance schedules. Without a centralized system, identifying relevant information may require manually reviewing multiple documents.
 
 **P2: Determining Maintenance Requirements and Urgency**
 
-Future vehicle services depend on previous services, a vehicle's specifications, and current mileage. Vehicle owners may have difficulty recognizing which services require immediate action and which services can wait. 
+Future vehicle services depend on previously completed services, vehicle specifications, current mileage, and manufacturer-recommended maintenance intervals. Vehicle owners may have difficulty recognizing which services require immediate attention and which services can wait. Without a clear understanding of maintenance requirements, owners may postpone necessary services.
+
+Research demonstrates that delayed vehicle maintenance is a widespread problem. In 2017, the American Automobile Association (AAA) reported that approximately one-third of U.S. drivers skip or delay recommended vehicle maintenance or repairs. AAA also reported that approximately 64 million American drivers would be unable to cover an unexpected vehicle repair without taking on debt [18]. These findings illustrate the potential financial consequences of unexpected vehicle repairs and the importance of preventive maintenance.
+
+A 2023 CARFAX analysis using service records and alerts from 35 million vehicles found that 29% were overdue for oil changes and 44% were overdue for tire rotations [19]. These findings demonstrate that vehicle owners frequently fall behind on routine maintenance, including services that are directly addressed by the Vehicle Maintenance Logger.
 
 | Problem | Addressed by |
 |---|---|
 | P1: Maintenance Record Management | G1: Centralized Vehicle Data & Maintenance Tracking |
 | P2: Determining Maintenance Requirements and Urgency | G2: Scheduled Maintenance Recommendations & Alerts |
+
+The two existing problem statements were retained because they directly correspond to the two primary project goals. Any additional problem statements were determined to be unnecessary for version one, as the existing statements encompass both maintenance record management and scheduled maintenance recommendations.
 
 ## 2. Goals and Objectives
 
@@ -568,3 +578,9 @@ Claude was used to check grammar and correctness for Sections 5 and 6.
 [15] Pallets Projects. Flask Documentation. https://flask.palletsprojects.com/en/stable/ (accessed Nov. 1, 2026).
 
 [16] OpenJS Foundation. Introduction to Node.js. https://nodejs.org/learn/getting-started/introduction-to-nodejs (accessed Nov. 1, 2026).
+
+[17] Federal Trade Commission. Auto Warranties and Auto Service Contracts. https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts (accessed Dec. 18, 2026).
+
+[18] American Automobile Association (AAA). One-in-Three U.S. Drivers Cannot Pay for an Unexpected Car Repair Bill. April 4, 2017. https://newsroom.aaa.com/2017/04/one-three-u-s-drivers-cannot-pay-unexpected-car-repair-bill/ (accessed Dec. 18, 2026).
+
+[19] CARFAX. CARFAX Data: It's Scary How Many Americans Are Behind on Car Maintenance. October 30, 2023. https://www.prnewswire.com/news-releases/carfax-data-its-scary-how-many-americans-are-behind-on-car-maintenance-301971428.html (accessed Dec. 18, 2026).
